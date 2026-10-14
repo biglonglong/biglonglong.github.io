@@ -61,43 +61,39 @@
             }));
         }
 
-        // 参考常见星图的主要轮廓：金牛座的 V 形头部与双角，双鱼座的两端与连线。
+        // 金牛座的 V 形头部与双角。
         const taurus = [
             [[7, 12], [40, 53], [68, 81], [87, 94], [109, 70], [140, 51], [164, 9]],
             [[40, 53], [54, 43]],
             [[109, 70], [125, 54]],
         ];
-        const pisces = [
-            [[8, 37], [19, 18], [38, 13], [55, 27], [48, 47], [28, 52], [8, 37]],
-            [[55, 27], [78, 48], [97, 78], [119, 82], [137, 63]],
-            [[137, 63], [141, 44], [157, 31], [174, 44], [171, 61], [154, 70], [137, 63]],
-        ];
-        const mainStars = [
-            { figure: 0, point: taurus[0][0] },
-            { figure: 0, point: taurus[0][4] },
-            { figure: 0, point: taurus[0][6] },
-            { figure: 1, point: pisces[0][2] },
-            { figure: 1, point: pisces[1][2] },
-            { figure: 1, point: pisces[2][2] },
-        ];
+        const mainStars = [0, 4, 6];
         let glint;
         let nextGlintAt = performance.now() + 4500 + Math.random() * 4500;
         let signal;
 
-        function drawSignal(timestamp, figures, size, cr, cg, cb) {
+        function drawSignal(timestamp, origin, size, cr, cg, cb) {
             if (motion.matches) return;
             if (!signal) return;
 
             const progress = Math.min(1, (timestamp - signal.start) / 2600);
-            const locate = star => ({
-                x: figures[star.figure].x + star.point[0] * size,
-                y: figures[star.figure].y + star.point[1] * size,
-            });
-            const from = locate(signal.from);
-            const to = locate(signal.to);
+            const path = taurus[0].slice(Math.min(signal.from, signal.to), Math.max(signal.from, signal.to) + 1);
+            if (signal.from > signal.to) path.reverse();
+            const lengths = path.slice(1).map(([x, y], i) => Math.hypot(x - path[i][0], y - path[i][1]));
+            const totalLength = lengths.reduce((sum, length) => sum + length, 0);
+            const to = { x: origin.x + path.at(-1)[0] * size, y: origin.y + path.at(-1)[1] * size };
             const point = t => {
-                const bend = 24 * size * Math.sin(Math.PI * t);
-                return { x: lerp(from.x, to.x, t) - bend, y: lerp(from.y, to.y, t) };
+                let distance = t * totalLength;
+                for (let i = 0; i < lengths.length; i++) {
+                    if (distance <= lengths[i] || i === lengths.length - 1) {
+                        const ratio = Math.min(1, distance / lengths[i]);
+                        return {
+                            x: origin.x + lerp(path[i][0], path[i + 1][0], ratio) * size,
+                            y: origin.y + lerp(path[i][1], path[i + 1][1], ratio) * size,
+                        };
+                    }
+                    distance -= lengths[i];
+                }
             };
             const travel = Math.max(0, Math.min(1, (progress - 0.12) / 0.76));
             const eased = travel * travel * (3 - 2 * travel);
@@ -137,58 +133,54 @@
         function drawConstellations(timestamp, cr, cg, cb) {
             if (!motion.matches && timestamp >= nextGlintAt) {
                 const from = mainStars[Math.floor(Math.random() * mainStars.length)];
-                const receivers = mainStars.filter(star => star.figure !== from.figure);
+                const receivers = mainStars.filter(star => star !== from);
                 const to = receivers[Math.floor(Math.random() * receivers.length)];
-                glint = { ...from, start: timestamp };
+                glint = { point: taurus[0][from], start: timestamp };
                 signal = { from, to, start: timestamp };
                 nextGlintAt = timestamp + 4500 + Math.random() * 4500;
             }
             const progress = glint ? (timestamp - glint.start) / 1800 : 1;
             if (progress >= 1 || motion.matches) glint = undefined;
 
-            const size = Math.min(1, canvas.width / 680, canvas.height / 600);
-            const figures = [
-                { paths: taurus, x: canvas.width - 400 * size, y: 145 * size },
-                { paths: pisces, x: canvas.width - 205 * size, y: canvas.height - 155 * size },
-            ];
+            const baseSize = Math.min(1, canvas.width / 680, canvas.height / 600);
+            const size = 1.25 * baseSize;
+            const origin = { x: canvas.width - 440 * baseSize, y: 180 * baseSize };
             ctx.strokeStyle = ctx.fillStyle = `rgb(${cr},${cg},${cb})`;
-            for (const [index, { paths, x, y }] of figures.entries()) {
-                ctx.save();
-                ctx.translate(x, y);
-                ctx.scale(size, size);
-                ctx.lineWidth = 0.8;
-                ctx.globalAlpha = lerp(0.1, 0.22, themeBlend);
-                for (const path of paths) {
+            ctx.save();
+            ctx.translate(origin.x, origin.y);
+            ctx.scale(size, size);
+            ctx.lineWidth = 0.8;
+            ctx.globalAlpha = lerp(0.1, 0.22, themeBlend);
+            for (const path of taurus) {
+                ctx.beginPath();
+                path.forEach(([px, py], i) => i ? ctx.lineTo(px, py) : ctx.moveTo(px, py));
+                ctx.stroke();
+            }
+            ctx.globalAlpha = lerp(0.2, 0.55, themeBlend);
+            for (const path of taurus) {
+                for (const [px, py] of path) {
                     ctx.beginPath();
-                    path.forEach(([px, py], i) => i ? ctx.lineTo(px, py) : ctx.moveTo(px, py));
-                    ctx.stroke();
-                }
-                ctx.globalAlpha = lerp(0.2, 0.55, themeBlend);
-                for (const path of paths) {
-                    for (const [px, py] of path) {
-                        ctx.beginPath();
-                        ctx.arc(px, py, 1.4, 0, Math.PI * 2);
-                        ctx.fill();
-                    }
-                }
-                if (glint?.figure === index) {
-                    const [px, py] = glint.point;
-                    const brightness = Math.sin(progress * Math.PI);
-                    const halo = ctx.createRadialGradient(px, py, 0, px, py, 12);
-                    halo.addColorStop(0, `rgba(${cr},${cg},${cb},0.6)`);
-                    halo.addColorStop(1, `rgba(${cr},${cg},${cb},0)`);
-                    ctx.globalAlpha = brightness * lerp(0.5, 0.85, themeBlend);
-                    ctx.fillStyle = halo;
-                    ctx.fillRect(px - 12, py - 12, 24, 24);
-                    ctx.globalAlpha = brightness;
-                    ctx.fillStyle = `rgb(${cr},${cg},${cb})`;
-                    ctx.beginPath();
-                    ctx.arc(px, py, 2.2, 0, Math.PI * 2);
+                    ctx.arc(px, py, 1.4, 0, Math.PI * 2);
                     ctx.fill();
                 }
-                ctx.restore();
             }
-            drawSignal(timestamp, figures, size, cr, cg, cb);
+            if (glint) {
+                const [px, py] = glint.point;
+                const brightness = Math.sin(progress * Math.PI);
+                const halo = ctx.createRadialGradient(px, py, 0, px, py, 12);
+                halo.addColorStop(0, `rgba(${cr},${cg},${cb},0.6)`);
+                halo.addColorStop(1, `rgba(${cr},${cg},${cb},0)`);
+                ctx.globalAlpha = brightness * lerp(0.5, 0.85, themeBlend);
+                ctx.fillStyle = halo;
+                ctx.fillRect(px - 12, py - 12, 24, 24);
+                ctx.globalAlpha = brightness;
+                ctx.fillStyle = `rgb(${cr},${cg},${cb})`;
+                ctx.beginPath();
+                ctx.arc(px, py, 2.2, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.restore();
+            drawSignal(timestamp, origin, size, cr, cg, cb);
             ctx.globalAlpha = 1;
         }
 
