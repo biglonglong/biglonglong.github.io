@@ -13,15 +13,32 @@
 
             {{/* 卫星图标的位置由轨道脚本计算 */}}
             <div class="orbit-ring">
-                {{- range $i, $icon := site.Params.socialIcons }}
+                {{- range $icon := site.Params.socialIcons }}
                 <a class="orbit-satellite" href="{{ trim $icon.url " " | safeURL }}" target="_blank"
-                   rel="noopener noreferrer me" title="{{ ($icon.title | default $icon.name) | title }}">
+                   rel="noopener noreferrer me" title="{{ ($icon.title | default $icon.name) | title }}"{{ if and $icon.locked site.Params.orbitPassphrase }} data-locked="true" data-orbit-brand="{{ $icon.name }}"{{ end }}>
+                    {{- if and $icon.locked site.Params.orbitPassphrase }}
+                    <span class="orbit-lock-ring orbit-lock-ring-back" aria-hidden="true"></span>
+                    <span class="orbit-lock-ring orbit-lock-ring-front" aria-hidden="true"></span>
+                    {{- end }}
                     {{ partial "svg.html" $icon }}
                 </a>
                 {{- end }}
             </div>
         </div>
         </div>
+        {{- with site.Params.orbitPassphrase }}
+        <dialog class="orbit-gate" data-passphrase-hash="{{ sha256 . }}" aria-labelledby="orbit-gate-title">
+            <form class="orbit-gate-form">
+                <button class="orbit-gate-close" type="button" aria-label="关闭">×</button>
+                <h2 id="orbit-gate-title">星际通行</h2>
+                <div class="orbit-gate-entry">
+                    <input id="orbit-passphrase" type="password" aria-label="跃迁密钥" placeholder="跃迁密钥" autocomplete="off" required>
+                    <button class="orbit-gate-submit" type="submit" aria-label="跃迁" title="跃迁"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg></button>
+                </div>
+                <p class="orbit-gate-status" role="status"></p>
+            </form>
+        </dialog>
+        {{- end }}
         {{- end }}
 
         <div class="profile-copy">

@@ -155,6 +155,8 @@ params:
   ShowPostNavLinks: true
 
   # other
+  # Front-end interaction only; linked resources remain publicly accessible.
+  orbitPassphrase: "biglonglong"
   
   socialIcons:
     - name: email
@@ -166,9 +168,11 @@ params:
     - name: redbook
       title: Daily Life
       url: "https://www.xiaohongshu.com/user/profile/5f39f522000000000100a829"
+      locked: true
     - name: tiktok
       title: Thoughts and Ideas
       url: https://www.douyin.com/user/MS4wLjABAAAA8kcYaiVKhtfSokesSBj1rbgygU-hjOlDsfNGby0j4LY
+      locked: true
     - name: rss
       title: Subscribe Me
       url: "./index.xml"

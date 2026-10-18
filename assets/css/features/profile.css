@@ -260,3 +260,227 @@
     opacity: 1;
     transform: translateX(-50%) translateY(0);
 }
+
+.orbit-lock-ring {
+    --halo-color: rgba(204, 225, 255, 0.56);
+    --ring-angle: -32deg;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 148%;
+    height: 76%;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, transparent 37%, var(--halo-color) 60%, transparent 79%);
+    filter: blur(2px);
+    transform: translate(-50%, -50%) rotate(var(--ring-angle));
+    pointer-events: none;
+    z-index: 0;
+}
+
+.dark .orbit-lock-ring {
+    --halo-color: rgba(227, 239, 255, 0.6);
+}
+
+.orbit-lock-ring-front {
+    --ring-angle: 38deg;
+    width: 140%;
+    height: 82%;
+    z-index: 2;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .orbit-lock-ring-back { animation: orbit-lock-turn 28s linear infinite; }
+    .orbit-lock-ring-front { animation: orbit-lock-turn 36s linear infinite reverse; }
+}
+
+@keyframes orbit-lock-turn {
+    to { transform: translate(-50%, -50%) rotate(calc(var(--ring-angle) + 360deg)); }
+}
+
+.orbit-satellite[data-orbit-brand="redbook"] .orbit-lock-ring {
+    --halo-color: rgba(255, 92, 119, 0.62);
+}
+
+.orbit-satellite[data-orbit-brand="tiktok"] .orbit-lock-ring-back {
+    width: 158%;
+    height: 66%;
+    background: radial-gradient(ellipse, transparent 35%, rgba(36, 43, 58, 0.76) 55%, rgba(200, 211, 226, 0.48) 68%, transparent 82%);
+}
+
+.orbit-satellite[data-orbit-brand="tiktok"] .orbit-lock-ring-front {
+    width: 132%;
+    height: 88%;
+    --halo-color: rgba(241, 247, 255, 0.66);
+}
+
+.orbit-satellite[data-locked="true"] svg {
+    position: relative;
+    z-index: 1;
+}
+
+.orbit-satellite:focus:not(:focus-visible) { outline: none; }
+.orbit-satellite:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+.orbit-gate {
+    --gate-accent: var(--accent);
+    width: min(340px, calc(100vw - 32px));
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    background: var(--entry);
+    color: var(--primary);
+    box-shadow: 0 24px 72px rgba(15, 24, 48, 0.2);
+}
+
+.orbit-gate[data-orbit-brand="redbook"] { --gate-accent: #df657a; }
+.orbit-gate[data-orbit-brand="tiktok"] { --gate-accent: #9caac2; }
+
+.dark .orbit-gate {
+    --gate-field-bg: #222a37;
+    --gate-field-focus: #abc0dc;
+}
+
+.orbit-gate::backdrop {
+    background: rgba(14, 22, 40, 0.4);
+    backdrop-filter: blur(4px);
+}
+
+.orbit-gate-form {
+    position: relative;
+    display: grid;
+    gap: 14px;
+}
+
+.orbit-gate h2 {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.orbit-gate h2::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--gate-accent);
+    box-shadow: 0 0 8px var(--gate-accent);
+}
+
+.orbit-gate-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.orbit-gate-status.is-visible {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    color: var(--secondary);
+    font-size: 12px;
+}
+
+.orbit-gate-entry {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.orbit-gate input {
+    width: 0;
+    min-width: 0;
+    flex: 1;
+    height: 42px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 16px;
+    background: var(--gate-field-bg, #f8f9fc);
+    color: var(--primary);
+    font-size: 13px;
+    box-shadow: 0 2px 10px rgba(32, 48, 78, 0.04);
+    transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.orbit-gate input::placeholder { color: var(--secondary); }
+.orbit-gate input:focus {
+    box-shadow: 0 0 0 3px rgba(145, 167, 198, 0.16);
+}
+
+.orbit-gate input[aria-invalid="true"] {
+    background: color-mix(in srgb, #e06472 9%, var(--entry));
+    box-shadow: 0 0 0 3px rgba(224, 100, 114, 0.12);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .orbit-gate input[aria-invalid="true"] { animation: orbit-gate-shake 0.3s ease-out; }
+}
+
+@keyframes orbit-gate-shake {
+    25%, 75% { transform: translateX(-4px); }
+    50% { transform: translateX(4px); }
+}
+
+.orbit-gate button:focus-visible {
+    outline: 2px solid var(--gate-field-focus, #829bc0);
+    outline-offset: 2px;
+}
+
+.orbit-gate-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex: none;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #e8edf5;
+    color: #526987;
+    box-shadow: 0 2px 8px rgba(32, 48, 78, 0.08);
+    cursor: pointer;
+}
+
+.orbit-gate-submit svg {
+    width: 18px;
+    height: 18px;
+}
+
+.orbit-gate-submit:hover { background: #dce5f1; }
+
+.dark .orbit-gate-submit {
+    background: #2b3546;
+    color: #d5e0ee;
+}
+
+.dark .orbit-gate-submit:hover { background: #37445a; }
+
+.orbit-gate-close {
+    position: absolute;
+    top: -9px;
+    right: -8px;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--secondary);
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.orbit-gate-close:hover { background: var(--accent-soft); }
