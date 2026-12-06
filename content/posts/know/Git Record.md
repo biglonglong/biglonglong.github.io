@@ -284,6 +284,28 @@ git rebase --abort
 
 
 
+## 偏好配置
+
+```bash
+[core]
+	safecrlf = true
+	autocrlf = input
+
+[alias]
+	st = status
+    br = branch
+    co = checkout
+    pl = pull --rebase
+    cm = commit
+    last = log -1 HEAD
+    hist = log --pretty=format:\"%C(yellow)%h %C(blue)%ad %C(reset)%s %C(green)[%cn] %C(red)%d\" --decorate --date=short
+    latest = for-each-ref --sort=-committerdate --format='%(committerdate:short) %(refname:short) [%(committername)]'
+    type = cat-file -t
+    dump = cat-file -p
+```
+
+
+
 ## 热知识
 
 ### CR/LF 换行符

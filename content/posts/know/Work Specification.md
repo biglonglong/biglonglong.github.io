@@ -27,300 +27,154 @@ comments: true
 
 ## System Init
 
-### Windows
+| 软件                                                         | 配置要点                                                     |
+| ------------------------------------------------------------ | ------------------------------------------------------------ |
+| 磁盘规划                                                     | Win -> `D:\`用于安装应用程序，`E:\`用于数据缓存、临时文件，``USB flash drive`存放便携资料；<br>Linux -> `SSD`装系统和日常数据：`/boot/efi`（UEFI 启动）、`/`（系统根目录）、`/home`（用户文件），`HDD`放大文件和交换：`/mnt/data`（大文件）、可选的 swap（内存交换）； |
+| [Google Chrome](https://www.google.com/chrome/)              | 登录账号                                                     |
+| [VS Code](https://code.visualstudio.com/)                    | 登录账号                                                     |
+| [Typora](https://github.com/shuhongfan/TyporaCrack)          | 安装 [Pandoc](https://pandoc.org/installing.html)；调整偏好设置 |
+| [Clash](https://github.com/clashdownload/Clash?tab=readme-ov-file) | 导入 profiles                                                |
+| [Git for Windows](https://git-scm.com/downloads/win)         | 配置 SSH key；调整偏好设置                                   |
+| [hugo](https://github.com/gohugoio/hugo)                     | 安装并验证 `hugo version`                                    |
+| [Office Tool Plus](https://otp.landian.vip/zh-cn/#google_vignette) | 安装 Office 并完成配置                                       |
 
-| 磁盘分区          | 用途               |
-| ----------------- | ------------------ |
-| `D:\`             | 应用程序           |
-| `E:\`             | 数据缓存、临时文件 |
-| `USB flash drive` | 便携资料           |
 
-- [ ] [Clash](https://github.com/clashdownload/Clash?tab=readme-ov-file)：profiles
 
-- [ ] [Google Chrome](https://www.google.com/chrome/)：default browser、log in、turn on Sync（Extensions、BookMark）、search engine setting
+## Code Format
 
-- [ ] [VS Code](https://code.visualstudio.com/)：log in、Backup and Sync Settings
+| 类别       | 命名规则                                                     |
+| :--------- | :----------------------------------------------------------- |
+| 变量/对象  | 小写字母，下划线命名法                                       |
+| 常量       | 大写字母，下划线命名法                                       |
+| 函数       | 小驼峰命名法                                                 |
+| 类/结构体  | 大驼峰命名法                                                 |
+| 类成员变量 | 小写字母，下划线命名法，`_` 结尾                             |
+| 命名空间   | 小写字母，下划线命名法                                       |
+| 文件       | 小写字母，连字符命名法，类文件同类名                         |
+| 单行注释   | 小写英文正文描述（单独起行以说明下面一段代码逻辑；代码末尾以解释该行代码） |
+| 多行注释   | 小写英文正文描述（模块/函数说明：功能，参数，返回值）        |
 
-- [ ] [Typora](https://github.com/shuhongfan/TyporaCrack)：[Pandoc](https://pandoc.org/installing.html)、perferance
+### [ClangFormat](https://clang.llvm.org/docs/ClangFormat.html)
 
-- [ ] [Git for Windows](https://git-scm.com/downloads/win)：SSH key、alias config（autocrlf）
+```yaml
+---
+BasedOnStyle: LLVM  # Base style to inherit from (e.g., LLVM, Google, Mozilla, WebKit)
+Language: Cpp  # Applies to C++ (can be set to C, Java, JavaScript, etc.)
 
-  ```
-  [core]
-  	safecrlf = true
-  	autocrlf = true
-  
-  [alias]
-  	st = status
-      br = branch
-      co = checkout
-      pl = pull --rebase
-      cm = commit
-      last = log -1 HEAD
-      hist = log --pretty=format:\"%C(yellow)%h %C(blue)%ad %C(reset)%s %C(green)[%cn] %C(red)%d\" --decorate --date=short
-      latest = for-each-ref --sort=-committerdate --format='%(committerdate:short) %(refname:short) [%(committername)]'
-      type = cat-file -t
-      dump = cat-file -p
-  ```
-  
-- [ ] [WSL + Ubuntu](https://learn.microsoft.com/zh-cn/windows/wsl/install)
+# Alignment
+AlignAfterOpenBracket: Align      # Align parameters after open bracket
+AlignEscapedNewlines: Right       # Align escaped newlines to the right
+AlignOperands: true               # Align binary operators
+AlignTrailingComments: true       # Align comments that follow code
 
-- [ ] [Anaconda](https://www.anaconda.com/download)
+# Access modifiers (public/private/protected) indentation in classes
+AccessModifierOffset: -4
 
-- [ ] [hugo](https://github.com/gohugoio/hugo)
+# Braces and breaking
+BreakBeforeBraces: Attach         # Place braces on new lines (e.g., Allman, Attach)
+AlwaysBreakBeforeMultilineStrings: false
+AlwaysBreakTemplateDeclarations: Yes
+BreakBeforeBinaryOperators: None  # Place binary operators after line breaks
+BreakBeforeTernaryOperators: true
+BreakConstructorInitializers: BeforeColon
+BreakInheritanceList: BeforeColon
+BreakStringLiterals: true         # Allow breaking long string literals
 
-- [ ] [Office Tool Plus](https://otp.landian.vip/zh-cn/#google_vignette)
+# Short constructs
+AllowShortBlocksOnASingleLine: true
+AllowShortCaseLabelsOnASingleLine: false
+AllowShortFunctionsOnASingleLine: Inline
+AllowShortIfStatementsOnASingleLine: true
+AllowShortLoopsOnASingleLine: true
 
-- [ ] [BaiduNetwork](https://pan.baidu.com/download#win)
+# Indentation
+IndentCaseLabels: true
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never                    # Can be: Never, ForIndentation, Always
+ConstructorInitializerIndentWidth: 4
+ContinuationIndentWidth: 4
 
-- [ ] [QQ](https://im.qq.com/index/) for transmission
+# Column limits
+ColumnLimit: 100                # Max line length
+PenaltyBreakAssignment: 2
+PenaltyBreakBeforeFirstCallParameter: 19
+PenaltyBreakComment: 300
+PenaltyBreakFirstLessLess: 120
+PenaltyBreakString: 1000
+PenaltyExcessCharacter: 1000000
 
-- [ ] [ToDesk](https://www.todesk.com/)
+# Includes
+IncludeBlocks: Preserve         # Can be: Preserve, Merge, Regroup
+IncludeCategories:
+  - Regex:           '^<.*\.h>'
+    Priority:        1
+    SortPriority:    0
+    CaseSensitive:   false
+  - Regex:           '^".*\.h"'
+    Priority:        2
+    SortPriority:    0
+    CaseSensitive:   false
+SortIncludes: true              # Sort #includes
+IncludeIsMainRegex: '(Test)?$'
 
-### Linux (Ubuntu)
+# Spaces
+SpaceAfterCStyleCast: true
+SpaceAfterTemplateKeyword: true
+SpaceBeforeAssignmentOperators: true
+SpaceBeforeCpp11BracedList: false
+SpaceBeforeCtorInitializerColon: true
+SpaceBeforeInheritanceColon: true
+SpaceBeforeParens: ControlStatements # Can be: Never, ControlStatements, Always
+SpaceInEmptyBlock: false
 
-| **挂载点**  | **分区大小** | **文件系统** | **用途**               | **备注**                                                    |
-| :---------- | :----------- | :----------- | :--------------------- | :---------------------------------------------------------- |
-| `/boot/efi` | SSD 512MB    | FAT32        | UEFI启动分区           | 必需分区，所有操作系统共享（双系统时注意不要格式化）        |
-| `/`         | SSD 100GB    | ext4         | 系统核心文件           | 系统程序、库文件等。建议最低50GB，开发/游戏用户可增至150GB  |
-| `/home`     | SSD 剩余     | ext4         | 用户配置文件、桌面数据 | 用户文档、软件配置、.config等。SSD加速日常操作              |
-| 未分配      | SSD 可选     | -            | 预留未来扩展           | 可保留10-20GB，后续用于扩容或临时快照                       |
-| `/mnt/data` | HDD 全部     | ext4/NTFS    | 大文件存储             | 电影、下载、游戏库、备份等。NTFS格式可兼容Windows双系统访问 |
-| swap分区    | HDD 可选     | swap         | 内存交换空间           | 内存≥16GB时可省略；≤8GB建议分配8-16GB                       |
+# Comment formatting
+CommentPragmas: '^ IWYU pragma:'   # Regex to match comment pragmas
+FixNamespaceComments: true         # Add comments for closing namespaces
+ReflowComments: false              # Disable automatic wrapping of long comments
 
-```bash
-# show hidden files
-crtl + H
+# C++11 and beyond
+AllowAllParametersOfDeclarationOnNextLine: false
+Cpp11BracedListStyle: true
+Standard: Latest                  # Set language standard (e.g., Cpp11, Cpp17, Latest)
 
-# install vim
-sudo apt install vim
+# Namespaces
+NamespaceIndentation: All         # Indent contents of namespaces
+CompactNamespaces: false
 
-# vim Tab
-vim /etc/vim/vimrc
-# set tabstop=4
+# Macros and preprocessor
+MacroBlockBegin: ''
+MacroBlockEnd: ''
+IndentPPDirectives: AfterHash     # Options: None, AfterHash, BeforeHash
 
-# gedit Tab
-# adjust settings
+# Sorting
+SortUsingDeclarations: true       # Sort 'using' declarations
 
-# update install source
-sudo cp /etc/apt/sources.list /etc/apt/sources.list.bak
-sudo vim /etc/apt/sources.list
-# # 默认注释了源码镜像以提高 apt update 速度，如有需要可自行取消注释
-# deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ focal main restricted universe multiverse
-# # deb-src https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ focal main restricted universe multiverse
-# deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ focal-updates main restricted universe multiverse
-# # deb-src https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ focal-updates main restricted universe multiverse
-# deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ focal-backports main restricted universe multiverse
-# # deb-src https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ focal-backports main restricted universe multiverse
-# deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ focal-security main restricted universe multiverse
-# # deb-src https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ focal-security main restricted universe multiverse
+# Experimental
+DerivePointerAlignment: false
+PointerAlignment: Right            # Can be Left, Right, Middle
+KeepEmptyLinesAtTheStartOfBlocks: true
 
-# # 预发布软件源，不建议启用
-# # deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ focal-proposed main restricted universe multiverse
-# # deb-src https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ focal-proposed main restricted universe multiverse
-
-# update apt 
-sudo apt update && sudo apt upgrade -y
-
-# set root
-sudo passwd root
-123456
-
-# install gdb, gcc, g++, make, libc6-dev, dpkg-dev
-sudo apt install -y build-essential openssh-server git \
-net-tools curl zip unzip
-
-# install pip-tools
-sudo apt install -y python3-pip python3-venv
-
-# git config
-git config --global user.name "<your name>"
-git config --global user.email "<your email>"
-
-# install input method
-sudo apt remove --purge fcitx
-sudo apt autoremove
-sudo apt install fcitx5 fcitx5-configtool fcitx5-chinese-addons
-fcitx5-configtool
-
-# config input method
-vim ~/.profile
-# export GTK_IM_MODULE=fcitx
-# export QT_IM_MODULE=fcitx
-# export XMODIFIERS=@im=fcitx
-# # fcitx5 &
-
-# auto-start fcitx5
-sudo apt install gnome-tweaks
-
-# install VScode ....
-
-# proxy
-vim ~/.bashrc
-PROXY_SERVER="http://your_proxy_server_ip:port"
-export http_proxy="$PROXY_SERVER"
-export HTTP_PROXY="$http_proxy"
-export https_proxy="$PROXY_SERVER"
-export HTTPS_PROXY="$https_proxy"
-# export all_proxy="socks5://your_proxy_server_ip:port"
-# export ALL_PROXY="$all_proxy"
-# export no_proxy="localhost,127.0.0.1,::1,.local"
-# export NO_PROXY="$no_proxy"
-source ~/.bashrc
+# Misc
+EmptyLineAfterAccessModifier: Never
+EmptyLineBeforeAccessModifier: Never
+...
 ```
-
-
-
-## [ClangFormat](https://clang.llvm.org/docs/ClangFormat.html)
-
-- 命名
-
-  - 变量/对象：小写字母，下划线命名法
-
-  - 常量：大写字母，下划线命名法
-
-  - 函数：小驼峰命名法
-
-  - 类/结构体：大驼峰命名法
-
-  - 类成员变量：小写字母，下划线命名法，`_`结尾
-
-  - 命名空间：小写字母，下划线命名法
-
-  - 文件：类文件同类名，其余文件小写字母，下划线命名法
-
-  - 单行注释：小写英文正文描述（单独起行以说明下面一段代码逻辑；代码末尾以解释该行代码）
-
-  - 多行注释：小写英文正文描述（模块/函数说明）
-
-    ```cpp
-    /**
-     * @brief <func description>
-     * @param a <param1 description>
-     * @param b <param2 description>
-     * ...
-     * @return <return description>
-     */
-    ```
-
-- 代码
-
-  ```yaml
-  ---
-  BasedOnStyle: LLVM  # Base style to inherit from (e.g., LLVM, Google, Mozilla, WebKit)
-  Language: Cpp  # Applies to C++ (can be set to C, Java, JavaScript, etc.)
-  
-  # Alignment
-  AlignAfterOpenBracket: Align      # Align parameters after open bracket
-  AlignEscapedNewlines: Right       # Align escaped newlines to the right
-  AlignOperands: true               # Align binary operators
-  AlignTrailingComments: true       # Align comments that follow code
-  
-  # Access modifiers (public/private/protected) indentation in classes
-  AccessModifierOffset: -4
-  
-  # Braces and breaking
-  BreakBeforeBraces: Attach         # Place braces on new lines (e.g., Allman, Attach)
-  AlwaysBreakBeforeMultilineStrings: false
-  AlwaysBreakTemplateDeclarations: Yes
-  BreakBeforeBinaryOperators: None  # Place binary operators after line breaks
-  BreakBeforeTernaryOperators: true
-  BreakConstructorInitializers: BeforeColon
-  BreakInheritanceList: BeforeColon
-  BreakStringLiterals: true         # Allow breaking long string literals
-  
-  # Short constructs
-  AllowShortBlocksOnASingleLine: true
-  AllowShortCaseLabelsOnASingleLine: false
-  AllowShortFunctionsOnASingleLine: Inline
-  AllowShortIfStatementsOnASingleLine: true
-  AllowShortLoopsOnASingleLine: true
-  
-  # Indentation
-  IndentCaseLabels: true
-  IndentWidth: 4
-  TabWidth: 4
-  UseTab: Never                    # Can be: Never, ForIndentation, Always
-  ConstructorInitializerIndentWidth: 4
-  ContinuationIndentWidth: 4
-  
-  # Column limits
-  ColumnLimit: 100                # Max line length
-  PenaltyBreakAssignment: 2
-  PenaltyBreakBeforeFirstCallParameter: 19
-  PenaltyBreakComment: 300
-  PenaltyBreakFirstLessLess: 120
-  PenaltyBreakString: 1000
-  PenaltyExcessCharacter: 1000000
-  
-  # Includes
-  IncludeBlocks: Preserve         # Can be: Preserve, Merge, Regroup
-  IncludeCategories:
-    - Regex:           '^<.*\.h>'
-      Priority:        1
-      SortPriority:    0
-      CaseSensitive:   false
-    - Regex:           '^".*\.h"'
-      Priority:        2
-      SortPriority:    0
-      CaseSensitive:   false
-  SortIncludes: true              # Sort #includes
-  IncludeIsMainRegex: '(Test)?$'
-  
-  # Spaces
-  SpaceAfterCStyleCast: true
-  SpaceAfterTemplateKeyword: true
-  SpaceBeforeAssignmentOperators: true
-  SpaceBeforeCpp11BracedList: false
-  SpaceBeforeCtorInitializerColon: true
-  SpaceBeforeInheritanceColon: true
-  SpaceBeforeParens: ControlStatements # Can be: Never, ControlStatements, Always
-  SpaceInEmptyBlock: false
-  
-  # Comment formatting
-  CommentPragmas: '^ IWYU pragma:'   # Regex to match comment pragmas
-  FixNamespaceComments: true         # Add comments for closing namespaces
-  ReflowComments: false              # Disable automatic wrapping of long comments
-  
-  # C++11 and beyond
-  AllowAllParametersOfDeclarationOnNextLine: false
-  Cpp11BracedListStyle: true
-  Standard: Latest                  # Set language standard (e.g., Cpp11, Cpp17, Latest)
-  
-  # Namespaces
-  NamespaceIndentation: All         # Indent contents of namespaces
-  CompactNamespaces: false
-  
-  # Macros and preprocessor
-  MacroBlockBegin: ''
-  MacroBlockEnd: ''
-  IndentPPDirectives: AfterHash     # Options: None, AfterHash, BeforeHash
-  
-  # Sorting
-  SortUsingDeclarations: true       # Sort 'using' declarations
-  
-  # Experimental
-  DerivePointerAlignment: false
-  PointerAlignment: Right            # Can be Left, Right, Middle
-  KeepEmptyLinesAtTheStartOfBlocks: true
-  
-  # Misc
-  EmptyLineAfterAccessModifier: Never
-  EmptyLineBeforeAccessModifier: Never
-  ...
-  
-  ```
 
 
 
 ## [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)
 
+> 校验提交格式：[commitlint](https://commitlint.js.org/)
+>
+> 自动生成changelog：[semantic-release](https://semantic-release.gitbook.io/semantic-release)
+
 ```bash
-<type>[(optional scope)][!]: <description>
+<type>[(scope)][!]: <description>
 
-[optional body]
+[body]
 
-[optional footer(s)]
+[footer(s)]
 ```
 
 - type：本次Commit的类型
@@ -348,7 +202,13 @@ source ~/.bashrc
 
 - footer：关联 issue、标记 breaking change
 
-> 校验提交格式：[commitlint](https://commitlint.js.org/)
->
-> 自动生成changelog：[README | semantic-release](https://semantic-release.gitbook.io/semantic-release)
 
+
+## AI  coding
+
+- **规范**：代码、注释和文档要求同步、全面、精简、无冗余，同时兼顾架构合理性与可读性。
+- **修改**：在授权范围内以最小必要改动完成任务，优先遵循项目现有规范、架构和风格。改动前明确任务目标、范围和验收标准，不确定时先询问用户细节，不臆测。
+- **权限**：写操作仅限当前项目及明确授权目录。原则上 Git 仅允许只读操作，提交与同步由人工完成，AI 可提供建议命令和 commit message。
+- **硬编码**：代码、文档、注释等尽量不硬编码环境信息，非可迁移信息（主机、端口、路径、URL、账号等）应通过配置、环境变量或占位符管理。
+- **清理**：及时清理本次产生的无用中间文件、缓存和日志；临时文件放入临时目录并清理。不得删除非本次产生或不确定的文件，删除前需确认；不提交日志、缓存和构建产物。
+- **会话**：每次对话结束后，提醒执行 `/rename`便于回溯。长期任务应记录关键决策、TODO 和未完成事项，避免上下文丢失。
