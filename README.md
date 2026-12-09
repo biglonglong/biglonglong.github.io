@@ -13,7 +13,7 @@
 - 安装 [Git](https://git-scm.com/)
 - 安装 [Node.js](https://nodejs.org/)
 - 安装 [Go](https://go.dev/)
-- 安装 [Hugo Extended](https://gohugo.io/)
+- 安装 [Hugo Extended 0.136.5](https://gohugo.io/)
 
 ### Steps
 

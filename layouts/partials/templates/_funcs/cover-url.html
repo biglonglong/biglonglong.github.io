@@ -1,0 +1,10 @@
+{{- /* Absolute URL of the page cover image, or "" when none is set. */ -}}
+{{- $url := "" -}}
+{{- with .Params.cover.image -}}
+  {{- if ne $.Params.cover.relative true -}}
+    {{- $url = . | absURL -}}
+  {{- else -}}
+    {{- $url = path.Join $.RelPermalink . | absURL -}}
+  {{- end -}}
+{{- end -}}
+{{- return $url }}

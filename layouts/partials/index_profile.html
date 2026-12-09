@@ -2,11 +2,24 @@
     {{- with site.Params.profileMode }}
     <div class="profile_inner">
         {{- if .imageUrl -}}
+        {{- $avatar := resources.Get .imageUrl -}}
+        {{- $avatarURL := .imageUrl | absURL -}}
+        {{- if $avatar -}}
+            {{- $processableFormats := (slice "jpg" "jpeg" "png" "tif" "bmp" "gif") -}}
+            {{- if hugo.IsExtended -}}
+                {{- $processableFormats = $processableFormats | append "webp" -}}
+            {{- end -}}
+            {{- $prod := (hugo.IsProduction | or (eq site.Params.env "production")) -}}
+            {{- if and (in $processableFormats $avatar.MediaType.SubType) $prod -}}
+                {{- $avatar = $avatar.Resize (printf "%dx" (mul (.imageWidth | default 150) 2)) -}}
+            {{- end -}}
+            {{- $avatarURL = $avatar.Permalink -}}
+        {{- end -}}
         {{/* 卫星轨道容器 */}}
         <div class="profile-orbit">
         <div class="orbit-wrap">
             <div class="planet-face">
-            <img draggable="false" src="{{ .imageUrl | absURL }}" alt="{{ .imageTitle | default "profile image" }}" title="{{ .imageTitle }}"
+            <img draggable="false" src="{{ $avatarURL }}" alt="{{ .imageTitle | default "profile image" }}" title="{{ .imageTitle }}"
                 height="{{ .imageHeight | default 150 }}" width="{{ .imageWidth | default 150 }}"
                 decoding="async" fetchpriority="high" />
             </div>

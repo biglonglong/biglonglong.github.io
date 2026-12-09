@@ -1,6 +1,6 @@
 {{- $target := urls.Parse .Permalink -}}
 <!doctype html>
-<html lang="{{ site.Language.Lang }}">
+<html lang="{{ site.LanguageCode | default site.Language.Lang }}">
 <head>
     <meta charset="utf-8">
     <meta name="robots" content="noindex">

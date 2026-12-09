@@ -12,7 +12,7 @@
   <meta property="og:description" content="{{ . }}">
 {{- end }}
 
-{{- with or .Params.locale site.Language.LanguageCode site.Language.Lang }}
+{{- with replace (or .Params.locale site.Language.LanguageCode site.Language.Lang) "-" "_" }}
   <meta property="og:locale" content="{{ . }}">
 {{- end }}
 
@@ -35,14 +35,10 @@
   <meta property="og:type" content="website">
 {{- end }}
 
-{{- if .Params.cover.image -}}
-  {{- if (ne .Params.cover.relative true) }}
-    <meta property="og:image" content="{{ .Params.cover.image | absURL }}">
-  {{- else}}
-    <meta property="og:image" content="{{ (path.Join .RelPermalink .Params.cover.image ) | absURL }}">
-  {{- end}}
+{{- if .Params.cover.image }}
+  <meta property="og:image" content="{{ partial "partials/templates/_funcs/cover-url" . }}">
 {{- else }}
-  {{- with partial "_funcs/get-page-images" . }}
+  {{- with partial "partials/templates/_funcs/get-page-images" . }}
     {{- range . | first 6 }}
       <meta property="og:image" content="{{ .Permalink }}">
     {{- end }}

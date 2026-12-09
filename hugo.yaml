@@ -8,15 +8,14 @@ mainsections: ["posts"]
 disableKinds: [taxonomy, term]
 
 # default language page
-languageCode: en
 defaultContentLanguageInSubdir: true
 defaultContentLanguage: home
 languages:
   home:
     weight: 1
+    languageCode: zh-CN
     languageName: "home"
     title: 龙犊&小窝🪹~
-    languagedirection: # rtl
     params: # one of two
       profileMode:
         title: biglonglong
@@ -56,13 +55,7 @@ languages:
 # posts
 pagination:
   pagerSize: 7
-permalinks:
-  post: "/:title/"
-
 params:
-  # to enable google analytics, opengraph, twitter-cards and schema.
-  env: production
-  title: 龙犊&小窝🪹~
   keywords: [Blog, Journal, Code]
   description: "Personal Site about Note, Journal, and Code"
   author: biglonglong # author: ["Me", "You"] # multiple authors
@@ -96,11 +89,10 @@ params:
   
   assets:
     disableHLJS: true
-    favicon: "image/icon.png"
-    favicon16x16: "image/icon.png"
-    favicon32x32: "image/icon.png"
-    apple_touch_icon: "image/icon.png"
-    safari_pinned_tab: "image/icon.png"
+    favicon: "image/favicon-32x32.png"
+    favicon16x16: "image/favicon-16x16.png"
+    favicon32x32: "image/favicon-32x32.png"
+    apple_touch_icon: "image/favicon-180x180.png"
 
   label:
     text: "龙犊&小窝🪹~"
@@ -262,44 +254,7 @@ buildExpired: false
 # webFile compression
 minify:
   disableXML: true
-  minifyOutput: false
+  minifyOutput: true
 
 # Crawler Support
 enableRobotsTXT: true
-
-# Redirects 404 HOME
-redirects:
-- from: /
-  to: /home/terminal/
-  status: 200
-- from: /**
-  to: /404.html
-  status: 404
-
-
-############################
-## Social Media Embedding
-############################
-# services:
-#   instagram:
-#     disableInlineCSS: true
-#   twitter:
-#     disableInlineCSS: true
-
-# privacy:
-#   vimeo:
-#     disabled: false
-#     simple: true
-
-#   twitter:
-#     disabled: false
-#     enableDNT: true
-#     simple: true
-
-#   instagram:
-#     disabled: false
-#     simple: true
-
-#   youtube:
-#     disabled: false
-#     privacyEnhanced: true

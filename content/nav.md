@@ -142,7 +142,7 @@ studyResources:
       - label: "Site - LLM & LLM4Rec（yaoyuanzhou）"
         url: "https://yaoyuanzhou.github.io/index.html"
   - label: "Site - docker、tmux、git、md、latex（Lance）"
-    url: "https://weiruyi.github.io/posts/工具/"
+    url: "https://weiruyi.github.io/posts/%E5%B7%A5%E5%85%B7/"
   - label: "Video - ROS2理论与实践（赵虚左）"
     url: "https://www.bilibili.com/video/BV1VB4y137ys/?vd_source=1a278fe24f00dd5c69f2875b5add5a19"
     children:
