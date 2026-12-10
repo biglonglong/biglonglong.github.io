@@ -2,6 +2,9 @@
 {{- errorf "=> hugo v0.125.7 or greater is required for hugo-PaperMod to build " }}
 {{- end -}}
 
+{{- $scenes := partial "decoration/scene.html" . -}}
+{{- $auto := site.Params.decoration.auto | default false -}}
+
 <!DOCTYPE html>
 <html lang="{{ site.LanguageCode | default site.Language.Lang }}" dir="{{ .Language.LanguageDirection | default "auto" }}">
 
@@ -16,12 +19,19 @@
 {{- if eq site.Params.defaultTheme `dark` -}}
 {{- print " dark" }}
 {{- end -}}
-" id="top">
+{{- if not $auto -}}
+{{- range $scenes -}}
+{{- printf " decoration-%s" .name }}
+{{- end -}}
+{{- end -}}
+" id="top"{{ if $auto }} data-decoration-scenes="{{ jsonify $scenes }}"{{ end }}>
+    {{- partial "decoration/activate.html" . -}}
     {{- partialCached "header.html" . .Page -}}
     <main class="main">
         {{- block "main" . }}{{ end }}
     </main>
     {{ partialCached "footer.html" . .Layout .Kind (.Param "hideFooter") (.Param "ShowCodeCopyButtons") -}}
+    {{- partial "decoration.html" (dict "position" "corners") -}}
 </body>
 
 </html>

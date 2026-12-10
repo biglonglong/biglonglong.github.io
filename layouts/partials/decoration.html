@@ -1,0 +1,3 @@
+{{- range partial "decoration/scene.html" . -}}
+    {{- partial (printf "decoration/%s.html" .name) $ -}}
+{{- end -}}

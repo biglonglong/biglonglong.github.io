@@ -1,0 +1,193 @@
+body[class*="decoration-"] {
+    --decoration-header-height: 150px;
+}
+
+.decoration-header,
+.decoration-corners,
+.decoration-avatar {
+    display: none;
+    pointer-events: none;
+    user-select: none;
+}
+
+.decoration-header {
+    position: absolute;
+    inset: 100% 0 auto;
+    height: var(--decoration-header-height);
+    overflow: hidden;
+    transition: opacity var(--decoration-fade, 1.2s) ease, visibility 0s;
+}
+
+.header.scrolled .decoration-header {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--decoration-fade, 1.2s) ease, visibility 0s var(--decoration-fade, 1.2s);
+}
+
+.decoration-header > .decoration-live {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: auto;
+    height: 100%;
+    translate: -50% 0;
+}
+
+.header.scrolled .decoration-live * {
+    animation-play-state: paused;
+}
+
+body[class*="decoration-"] .main {
+    padding-top: calc(var(--gap) + var(--decoration-clearance, 0px));
+}
+
+.decoration-corners::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: var(--decoration-haze);
+}
+
+.decoration-corner {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    width: min(clamp(150px, calc((100vw - 1040px) / 2 - 8px), 280px), 38vh);
+    aspect-ratio: var(--decoration-corner-ratio, 320 / 440);
+    z-index: 40;
+}
+
+.decoration-corner--left {
+    left: 0;
+}
+
+.decoration-corner--right {
+    right: 0;
+}
+
+.decoration-corner > .decoration-live {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.decoration-avatar {
+    position: absolute;
+    z-index: 3;
+    height: auto;
+    max-width: none;
+}
+
+.decoration-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    pointer-events: none;
+}
+
+/* star-chart language shared by every scene: thin lines, glowing nodes, travelling signals */
+.decoration-line {
+    fill: none;
+    stroke: var(--decoration-tone, var(--decoration-ink));
+    stroke-opacity: var(--decoration-tone-stroke, .55);
+    stroke-width: var(--decoration-line-width, 1);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+}
+
+.decoration-line--fill { fill: var(--decoration-tone, var(--decoration-ink)); fill-opacity: var(--decoration-tone-fill, .08); }
+
+/* scene palette: a tone recolours every line and fill beneath it */
+.decoration-tone--warm { --decoration-tone: var(--decoration-warm); }
+.decoration-tone--ember { --decoration-tone: var(--decoration-ember); }
+.decoration-tone--cool { --decoration-tone: var(--decoration-cool); }
+
+.decoration-tone--warm,
+.decoration-tone--ember,
+.decoration-tone--cool {
+    --decoration-tone-stroke: .92;
+    --decoration-tone-fill: .24;
+}
+
+.decoration-star { fill: var(--decoration-star); }
+.decoration-warm { fill: var(--decoration-warm); }
+.decoration-ember { fill: var(--decoration-ember); }
+.decoration-cool { fill: var(--decoration-cool); }
+
+.decoration-signal {
+    fill: none;
+    stroke: var(--decoration-star);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-dasharray: 16 1000;
+    stroke-dashoffset: 16;
+    animation: decoration-signal 9s linear infinite;
+}
+
+.decoration-signal--glow {
+    stroke: var(--decoration-halo);
+    stroke-width: 5;
+    stroke-opacity: .34;
+    stroke-dasharray: 26 1000;
+    stroke-dashoffset: 26;
+    animation-name: decoration-signal-glow;
+}
+
+.decoration-signal--slow { animation-duration: 16s; }
+.decoration-signal--reverse { animation-direction: reverse; }
+
+@keyframes decoration-signal {
+    from { stroke-dashoffset: 16; }
+    to { stroke-dashoffset: -1000; }
+}
+
+@keyframes decoration-signal-glow {
+    from { stroke-dashoffset: 26; }
+    to { stroke-dashoffset: -990; }
+}
+
+@media (min-width: 1200px) {
+    body[class*="decoration-"] {
+        --decoration-header-height: 180px;
+    }
+}
+
+@media (min-width: 1340px) {
+    .decoration-corner {
+        display: block;
+    }
+}
+
+@media (max-width: 768px) {
+    body[class*="decoration-"] {
+        --decoration-header-height: 96px;
+    }
+
+    .decoration-corners::before {
+        opacity: .5;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .decoration-live *,
+    .decoration-avatar * {
+        animation: none !important;
+    }
+}
+
+@media print {
+    body[class*="decoration-"] .main {
+        padding-top: var(--gap);
+    }
+
+    .decoration-header,
+    .decoration-corners,
+    .decoration-avatar,
+    .decoration-canvas {
+        display: none !important;
+    }
+}

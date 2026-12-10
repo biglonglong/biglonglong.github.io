@@ -1,0 +1,267 @@
+{{- if eq .position "header" -}}
+{{- $rope := "M0 12" -}}
+{{- range $swag := seq 0 7 -}}
+{{- $rope = printf "%sQ%d 80 %d 12" $rope (add (mul $swag 400) 200) (mul (add $swag 1) 400) -}}
+{{- end -}}
+<div class="decoration-header christmas-garland" aria-hidden="true">
+    <svg class="decoration-live" viewBox="0 0 3200 150" focusable="false">
+        <defs>
+            <radialGradient id="christmas-head-warm"><stop offset="0" style="stop-color:var(--decoration-warm-halo)" stop-opacity=".9"/><stop offset="1" style="stop-color:var(--decoration-warm-halo)" stop-opacity="0"/></radialGradient>
+            <radialGradient id="christmas-head-mist"><stop offset="0" style="stop-color:var(--decoration-halo)" stop-opacity=".2"/><stop offset=".55" style="stop-color:var(--decoration-halo)" stop-opacity=".07"/><stop offset="1" style="stop-color:var(--decoration-halo)" stop-opacity="0"/></radialGradient>
+            <g id="christmas-head-star">
+                <circle cy="8" r="15" fill="url(#christmas-head-warm)"/>
+                <path class="decoration-warm" d="M0 0 1.8 6.2 8 8 1.8 9.8 0 16-1.8 9.8-8 8-1.8 6.2Z"/>
+            </g>
+            <g id="christmas-head-bell">
+                <path class="decoration-line decoration-line--fill decoration-tone--warm" d="M0 3C-5 3-7 8-7.4 14-7.8 18-9.6 20.4-11 22H11C9.6 20.4 7.8 18 7.4 14 7 8 5 3 0 3Z"/>
+                <path class="decoration-ember" d="M0 3.5-5 .5-5 6.5ZM0 3.5 5 .5 5 6.5Z"/>
+                <circle class="decoration-ember" cy="25.5" r="2.1"/>
+            </g>
+            <g id="christmas-head-tree">
+                <path class="decoration-line decoration-line--fill decoration-tone--cool" d="M0 5-8 16-3 16-11 28H11L3 16H8Z"/>
+                <path class="decoration-line" d="M0 28v6"/>
+                <circle class="decoration-ember" cx="-4" cy="23" r="1.3"/>
+                <circle class="decoration-warm" cx="3.5" cy="20" r="1.3"/>
+                <circle class="decoration-warm" cy="5" r="2.1"/>
+            </g>
+            <g id="christmas-head-flake">
+                <path class="decoration-line" d="M0 0v21M0 12 7.8 7.5M0 12 7.8 16.5M0 12-7.8 7.5M0 12-7.8 16.5M-2.4 4.4 0 6.2 2.4 4.4M-2.4 19.6 0 17.8 2.4 19.6"/>
+            </g>
+            <g id="christmas-head-gift">
+                <path class="decoration-line decoration-line--fill decoration-tone--ember" d="M-8 12h16v15H-8ZM-10 7h20v5h-20Z"/>
+                <rect class="decoration-warm" x="-1.7" y="7" width="3.4" height="20" fill-opacity=".9"/>
+                <path class="decoration-line decoration-tone--warm" d="M0 7C-5 7-8 3-5 0-2-3 0 2 0 7ZM0 7C5 7 8 3 5 0 2-3 0 2 0 7Z"/>
+            </g>
+            <g id="christmas-head-holly">
+                <path class="decoration-line decoration-line--fill decoration-tone--cool" d="M0 0C4-5 11-5 15 0 11 5 4 5 0 0Z" transform="rotate(38)"/>
+                <path class="decoration-line decoration-line--fill decoration-tone--cool" d="M0 0C4-5 11-5 15 0 11 5 4 5 0 0Z" transform="rotate(142)"/>
+                <g class="decoration-ember"><circle cx="-2.4" cy="1.6" r="2.2"/><circle cx="2.4" cy="1.6" r="2.2"/><circle cy="-2.2" r="2.2"/></g>
+            </g>
+        </defs>
+
+        {{- range $i := seq 0 8 -}}
+        <ellipse cx="{{ add (mul $i 380) 160 }}" cy="{{ add 50 (mul (mod (mul $i 5) 3) 16) }}" rx="{{ add 300 (mul (mod $i 3) 70) }}" ry="{{ add 42 (mul (mod $i 2) 14) }}" fill="url(#christmas-head-mist)"/>
+        {{- end -}}
+
+        {{- range $group := seq 0 3 -}}
+        <g class="christmas-twinkle christmas-twinkle--{{ $group }}">
+            {{- range $i := seq 0 79 -}}
+            {{- if eq (mod $i 4) $group -}}
+            {{- $x := mod (add (mul $i 263) (mul $i $i 17) 43) 3200 -}}
+            {{- $y := mod (add (mul $i 97) (mul $i $i 7) 11) 150 -}}
+            <circle class="decoration-star" cx="{{ $x }}" cy="{{ $y }}" r="{{ printf "%.1f" (div (float (add 4 (mod $i 7))) 10) }}" fill-opacity="{{ cond (eq (mod $i 3) 0) ".85" ".5" }}"/>
+            {{- end -}}
+            {{- end -}}
+        </g>
+        {{- end -}}
+
+        <path class="decoration-line decoration-tone--cool" d="{{ $rope }}"/>
+        <path class="decoration-signal decoration-signal--glow" d="{{ $rope }}" pathLength="1000"/>
+        <path class="decoration-signal" d="{{ $rope }}" pathLength="1000"/>
+
+        {{- $lights := slice 44 125 163 237 275 356 -}}
+        {{- range $tone, $name := slice "ember" "warm" "cool" -}}
+        <g class="decoration-{{ $name }} christmas-twinkle christmas-twinkle--{{ add $tone 1 }}">
+            {{- range $swag := seq 0 7 -}}
+            {{- range $slot, $local := $lights -}}
+            {{- if eq (mod (add $swag $slot) 3) $tone -}}
+            {{- $t := div (float $local) 400 -}}
+            {{- $x := add (mul $swag 400) $local -}}
+            {{- $y := printf "%.1f" (add 15.5 (mul 136 $t (sub 1 $t))) -}}
+            <circle cx="{{ $x }}" cy="{{ $y }}" r="6.5" fill-opacity=".22"/><circle cx="{{ $x }}" cy="{{ $y }}" r="2.6"/>
+            {{- end -}}
+            {{- end -}}
+            {{- end -}}
+        </g>
+        {{- end -}}
+
+        {{- range $i := seq 0 8 -}}
+        <use href="#christmas-head-holly" x="{{ mul $i 400 }}" y="12"/>
+        {{- end -}}
+
+        {{- $kinds := slice "star" "bell" "tree" "flake" "gift" -}}
+        {{- range $swag := seq 0 7 -}}
+        {{- $inner := or (eq $swag 3) (eq $swag 4) -}}
+        {{- range $slot, $local := slice 88 200 312 -}}
+        {{- $t := div (float $local) 400 -}}
+        {{- $length := add 14 (mul 6 (mod (add (mul $swag 5) (mul $slot 3)) 4)) -}}
+        {{- if $inner -}}{{- $length = add 5 (mul $slot 2) -}}{{- end -}}
+        {{- $kind := index $kinds (mod (add (mul $swag 2) (mul $slot 3)) 5) -}}
+        <g transform="translate({{ add (mul $swag 400) $local }} {{ printf "%.1f" (add 12 (mul 136 $t (sub 1 $t))) }})"><g class="christmas-swing christmas-swing--{{ mod (add $swag (mul $slot 3)) 4 }}"><path class="decoration-line" d="M0 0v{{ $length }}"/><g class="christmas-ornament" transform="translate(0 {{ $length }}) scale({{ if $inner }}1{{ else }}1.4{{ end }})"><use href="#christmas-head-{{ $kind }}"/></g></g></g>
+        {{- end -}}
+        {{- end -}}
+    </svg>
+</div>
+{{- else if eq .position "avatar" -}}
+<svg class="decoration-avatar christmas-antlers" viewBox="0 0 220 170" aria-hidden="true" focusable="false">
+    <defs>
+        <radialGradient id="christmas-antlers-warm"><stop offset="0" style="stop-color:var(--decoration-warm-halo)" stop-opacity=".9"/><stop offset="1" style="stop-color:var(--decoration-warm-halo)" stop-opacity="0"/></radialGradient>
+        <path id="christmas-antlers-spark" d="M0-6 1.3-1.3 6 0 1.3 1.3 0 6-1.3 1.3-6 0-1.3-1.3Z"/>
+        <g id="christmas-antlers-beam">
+            <path class="decoration-line decoration-tone--warm" d="M0 0C-6-22-18-44-14-72M-5.3-16.6-22-24M-10.8-33.8-28-40M-14.3-52-30-60M-14-72-22-84"/>
+            <g class="decoration-ember"><circle cx="-22" cy="-24" r="2"/><circle cx="-28" cy="-40" r="2"/><circle cx="-30" cy="-60" r="2"/><circle cx="-22" cy="-84" r="2"/></g>
+            <circle class="decoration-cool" cx="-14" cy="-72" r="2.1"/>
+        </g>
+    </defs>
+    <use href="#christmas-antlers-beam" transform="translate(48 106) scale(1.15)"/>
+    <use href="#christmas-antlers-beam" transform="translate(185 106) scale(-1.15 1.15)"/>
+    <g transform="translate(116.5 54)">
+        <circle r="20" fill="url(#christmas-antlers-warm)"/>
+        <use href="#christmas-antlers-spark" class="decoration-warm" transform="scale(1.7)"/>
+    </g>
+</svg>
+{{- else if eq .position "corners" -}}
+<div class="decoration-corners christmas-corners" aria-hidden="true">
+<div class="decoration-corner decoration-corner--left christmas-tree">
+    <svg class="decoration-live" viewBox="0 0 320 440" focusable="false">
+        <defs>
+            <radialGradient id="christmas-tree-warm"><stop offset="0" style="stop-color:var(--decoration-warm-halo)" stop-opacity=".9"/><stop offset="1" style="stop-color:var(--decoration-warm-halo)" stop-opacity="0"/></radialGradient>
+            <radialGradient id="christmas-tree-mist"><stop offset="0" style="stop-color:var(--decoration-halo)" stop-opacity=".34"/><stop offset=".55" style="stop-color:var(--decoration-halo)" stop-opacity=".12"/><stop offset="1" style="stop-color:var(--decoration-halo)" stop-opacity="0"/></radialGradient>
+            <radialGradient id="christmas-tree-core"><stop offset="0" style="stop-color:var(--decoration-warm-halo)" stop-opacity=".3"/><stop offset=".6" style="stop-color:var(--decoration-warm-halo)" stop-opacity=".08"/><stop offset="1" style="stop-color:var(--decoration-warm-halo)" stop-opacity="0"/></radialGradient>
+            <path id="christmas-tree-spark" d="M0-6 1.3-1.3 6 0 1.3 1.3 0 6-1.3 1.3-6 0-1.3-1.3Z"/>
+        </defs>
+
+        {{- $dust := slice (slice 36 120 .7) (slice 64 60 .6) (slice 250 96 .8) (slice 286 170 .6) (slice 40 210 .6) (slice 268 300 .7) (slice 30 300 .5) (slice 290 60 .5) (slice 96 150 .5) (slice 214 140 .6) (slice 60 400 .6) (slice 262 396 .7) (slice 150 384 .5) (slice 190 412 .5) -}}
+        <g class="decoration-star" fill-opacity=".4">
+            {{- range $dot := $dust -}}
+            <circle cx="{{ index $dot 0 }}" cy="{{ index $dot 1 }}" r="{{ index $dot 2 }}"/>
+            {{- end -}}
+        </g>
+
+        <ellipse cx="150" cy="272" rx="126" ry="54" fill="url(#christmas-tree-mist)"/>
+        <ellipse cx="150" cy="190" rx="86" ry="48" fill="url(#christmas-tree-mist)"/>
+        <ellipse cx="150" cy="122" rx="54" ry="32" fill="url(#christmas-tree-mist)"/>
+        <ellipse cx="150" cy="282" rx="72" ry="28" fill="url(#christmas-tree-core)"/>
+        <ellipse cx="150" cy="72" rx="48" ry="42" fill="url(#christmas-tree-core)"/>
+
+        {{- range $i := seq 0 11 -}}
+        {{- $u := div (float (add $i 1)) 13 -}}
+        {{- $x := add 150.0 (mul (sub (float (mod (mul $i 53) 21)) 10.0) (div (add 6.0 (mul 82.0 $u)) 10.0)) -}}
+        <circle class="decoration-star christmas-twinkle christmas-twinkle--{{ mod $i 4 }}" cx="{{ printf "%.1f" $x }}" cy="{{ printf "%.1f" (add 100.0 (mul 176.0 $u)) }}" r="1.2" fill-opacity=".75"/>
+        {{- end -}}
+
+        <path class="decoration-line" d="M20 344Q150 322 300 346"/>
+        <ellipse class="decoration-line decoration-tone--cool" cx="150" cy="282" rx="114" ry="34"/>
+        <ellipse class="decoration-signal decoration-signal--glow christmas-signal--quick" cx="150" cy="282" rx="114" ry="34" pathLength="1000"/>
+        <ellipse class="decoration-signal christmas-signal--quick" cx="150" cy="282" rx="114" ry="34" pathLength="1000"/>
+        <path class="decoration-line" d="M150 61V84M150 296V333"/>
+        <path style="fill:var(--decoration-cool);fill-opacity:.13" d="M150 84 62 282Q62 308.4 150 308.4Q238 308.4 238 282Z"/>
+
+        {{- $cx := 150.0 -}}
+        {{- $top := 84.0 -}}
+        {{- $base := 282.0 -}}
+        {{- $narrow := 6.0 -}}
+        {{- $wide := 88.0 -}}
+        {{- $flat := 0.3 -}}
+        {{- $quarters := 20 -}}
+        {{- $points := slice -}}
+        {{- $stars := "" -}}
+        {{- $count := 0 -}}
+        {{- range $q := seq 0 $quarters -}}
+        {{- $u := div (float $q) $quarters -}}
+        {{- $w := add $narrow (mul (sub $wide $narrow) $u) -}}
+        {{- $yc := add $top (mul (sub $base $top) $u) -}}
+        {{- $phase := mod $q 4 -}}
+        {{- $x := $cx -}}
+        {{- $y := $yc -}}
+        {{- if eq $phase 1 -}}{{- $x = add $cx $w -}}
+        {{- else if eq $phase 3 -}}{{- $x = sub $cx $w -}}
+        {{- else if eq $phase 0 -}}{{- $y = add $yc (mul $flat $w) -}}
+        {{- else -}}{{- $y = sub $yc (mul $flat $w) -}}
+        {{- end -}}
+        {{- $points = $points | append (slice $x $y $w $yc) -}}
+        {{- $bulbs := slice "ember" "warm" "star" -}}
+        {{- if or (eq $phase 1) (eq $phase 3) -}}
+        {{- $stars = printf "%s<circle class=\"decoration-%s christmas-twinkle christmas-twinkle--%d\" cx=\"%.1f\" cy=\"%.1f\" r=\"%v\"/>" $stars (index $bulbs (mod $count 3)) (mod $count 4) $x $y (cond (eq $phase 1) 3.4 2.8) -}}
+        {{- $count = add $count 1 -}}
+        {{- else if and (eq $phase 0) (gt $q 0) -}}
+        {{- $stars = printf "%s<circle class=\"decoration-%s christmas-twinkle christmas-twinkle--%d\" cx=\"%.1f\" cy=\"%.1f\" r=\"2.4\"/>" $stars (index $bulbs (mod $count 3)) (mod $count 4) $x $y -}}
+        {{- $count = add $count 1 -}}
+        {{- end -}}
+        {{- end -}}
+        {{- $helix := "" -}}
+        {{- range $q := seq 0 (sub $quarters 1) -}}
+        {{- $ia := mul $q 4 -}}
+        {{- $ib := mul (add $q 1) 4 -}}
+        {{- $phase := mod $q 4 -}}
+        {{- $w := div (add (index $points (add $ia 2)) (index $points (add $ib 2))) 2 -}}
+        {{- $yc := div (add (index $points (add $ia 3)) (index $points (add $ib 3))) 2 -}}
+        {{- $side := cond (or (eq $phase 0) (eq $phase 1)) 1 -1 -}}
+        {{- $dip := cond (or (eq $phase 0) (eq $phase 3)) 1 -1 -}}
+        {{- $corner := printf "%.1f %.1f" (add $cx (mul $side $w)) (add $yc (mul $dip (mul $flat $w))) -}}
+        {{- $curve := printf "Q%s %.1f %.1f" $corner (index $points $ib) (index $points (add $ib 1)) -}}
+        {{- if eq $q 0 -}}{{- $helix = printf "M%.1f %.1f%s" (index $points $ia) (index $points (add $ia 1)) $curve -}}{{- else -}}{{- $helix = printf "%s%s" $helix $curve -}}{{- end -}}
+        {{- end -}}
+        <path class="decoration-line decoration-tone--cool" d="{{ $helix }}"/>
+
+        <path class="decoration-signal decoration-signal--glow christmas-signal--quick decoration-signal--reverse" d="{{ $helix }}" pathLength="1000"/>
+        <path class="decoration-signal christmas-signal--quick decoration-signal--reverse" d="{{ $helix }}" pathLength="1000"/>
+        <path class="decoration-signal decoration-signal--glow christmas-signal--quick decoration-signal--reverse" d="{{ $helix }}" pathLength="1000" style="animation-delay:-3.25s"/>
+        <path class="decoration-signal christmas-signal--quick decoration-signal--reverse" d="{{ $helix }}" pathLength="1000" style="animation-delay:-3.25s"/>
+
+        <path class="decoration-line decoration-line--fill decoration-tone--ember" d="M57 339V318H83V339Z"/>
+        <path class="decoration-line decoration-line--fill decoration-tone--cool" d="M222 338V323H242V338Z"/>
+        <path class="decoration-line decoration-tone--warm" d="M57 328.5H83M70 318V339M222 330.5H242M232 323V338M70 318C64 318 61 313 64 310 67 308 70 313 70 318ZM70 318C76 318 79 313 76 310 73 308 70 313 70 318ZM232 323C227 323 225 319 227 316.5 229.5 315 232 319 232 323ZM232 323C237 323 239 319 237 316.5 234.5 315 232 319 232 323Z"/>
+
+        <g transform="translate(150 204) scale(1.3)"><use href="#christmas-tree-spark" class="decoration-warm"/></g>
+
+        <g transform="translate(150 46)">
+            <circle class="christmas-pulse" r="42" fill="url(#christmas-tree-warm)"/>
+            <path class="decoration-warm" d="M0-15 3.4-3.4 15 0 3.4 3.4 0 15-3.4 3.4-15 0-3.4-3.4Z"/>
+        </g>
+
+        {{ $stars | safeHTML }}
+        <circle class="decoration-star christmas-twinkle christmas-twinkle--1" cx="20" cy="344" r="1.5"/>
+        <circle class="decoration-star christmas-twinkle christmas-twinkle--3" cx="300" cy="346" r="1.5"/>
+        <circle class="decoration-star christmas-twinkle christmas-twinkle--2" cx="150" cy="333" r="1.8"/>
+    </svg>
+</div>
+<div class="decoration-corner decoration-corner--right christmas-snowman">
+    <svg class="decoration-live" viewBox="0 0 320 300" focusable="false">
+        <defs>
+            <radialGradient id="christmas-snowman-warm"><stop offset="0" style="stop-color:var(--decoration-warm-halo)" stop-opacity=".9"/><stop offset="1" style="stop-color:var(--decoration-warm-halo)" stop-opacity="0"/></radialGradient>
+            <radialGradient id="christmas-snowman-mist"><stop offset="0" style="stop-color:var(--decoration-halo)" stop-opacity=".34"/><stop offset=".55" style="stop-color:var(--decoration-halo)" stop-opacity=".12"/><stop offset="1" style="stop-color:var(--decoration-halo)" stop-opacity="0"/></radialGradient>
+            <path id="christmas-snowman-spark" d="M0-6 1.3-1.3 6 0 1.3 1.3 0 6-1.3 1.3-6 0-1.3-1.3Z"/>
+        </defs>
+
+        {{- $dust := slice (slice 30 60 .6) (slice 70 110 .5) (slice 110 40 .7) (slice 230 60 .6) (slice 280 110 .5) (slice 300 180 .6) (slice 40 180 .5) (slice 250 140 .5) (slice 60 270 .6) (slice 290 250 .5) (slice 150 20 .5) (slice 214 104 .5) -}}
+        <g class="decoration-star" fill-opacity=".4">
+            {{- range $dot := $dust -}}
+            <circle cx="{{ index $dot 0 }}" cy="{{ index $dot 1 }}" r="{{ index $dot 2 }}"/>
+            {{- end -}}
+        </g>
+
+        <ellipse cx="150" cy="180" rx="150" ry="104" fill="url(#christmas-snowman-mist)"/>
+
+        <path class="decoration-line" d="M16 264H304"/>
+
+        <g transform="rotate(-4 150 264)">
+            <g transform="translate(114 144)"><g class="christmas-wave"><path class="decoration-line" d="M0 0-34-34M-34-34-46-36M-34-34-38-46M-34-34-26-42"/></g></g>
+            <path class="decoration-line" d="M186 148 226 170"/>
+            <g transform="translate(234 172)">
+                <circle r="17" fill="url(#christmas-snowman-warm)"/>
+                <g transform="scale(1.6)"><use href="#christmas-snowman-spark" class="decoration-warm"/></g>
+            </g>
+
+            <circle class="decoration-line decoration-line--fill" cx="150" cy="212" r="52"/>
+            <circle class="decoration-line decoration-line--fill" cx="150" cy="148" r="38"/>
+            <circle class="decoration-line decoration-line--fill" cx="152" cy="96" r="27"/>
+
+            <g class="decoration-star"><circle cx="150" cy="142" r="2"/><circle cx="150" cy="158" r="2"/><circle cx="150" cy="174" r="2"/></g>
+
+            <g class="decoration-star"><circle cx="143" cy="90" r="2.2"/><circle cx="162" cy="88" r="2.2"/></g>
+            <path class="decoration-warm" d="M150 95 171 99 150 103Z"/>
+            <path class="decoration-line" d="M141 108Q152 116 164 106"/>
+            <g class="decoration-ember" fill-opacity=".35"><circle cx="134" cy="102" r="4"/><circle cx="170" cy="100" r="4"/></g>
+
+            <path class="decoration-ember" fill-opacity=".85" d="M118 114Q150 128 184 112L186 123Q150 141 116 126Z"/>
+            <g transform="translate(178 120)"><g class="christmas-flutter"><path class="decoration-ember" fill-opacity=".85" d="M0 0 22-8 26 6 4 12Z"/><path class="decoration-line" d="M26 6 33 5M23 10 30 11"/></g></g>
+
+            <path class="decoration-ember" fill-opacity=".85" d="M130 76C134 50 156 30 188 26 176 40 176 56 178 72Z"/>
+            <path class="decoration-line decoration-line--fill" d="M126 74Q152 84 180 72L181 81Q152 93 125 83Z"/>
+            <circle class="decoration-line decoration-line--fill" cx="190" cy="27" r="6"/>
+        </g>
+    </svg>
+</div>
+</div>
+{{- end -}}

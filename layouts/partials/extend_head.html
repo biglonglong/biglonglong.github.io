@@ -16,6 +16,16 @@
     (resources.Get "css/features/navigation.css")
     | resources.Concat "css/features/site.css" -}}
 {{- partial "assets/style.html" $featureStyles -}}
+{{- with partial "decoration/scene.html" . -}}
+    {{- $styles := slice (resources.Get "css/features/decoration/base.css") -}}
+    {{- range . -}}
+        {{- $styles = $styles | append (resources.Get (printf "css/features/decoration/%s.css" .name)) -}}
+    {{- end -}}
+    {{- partial "assets/style.html" ($styles | resources.Concat "css/decoration.css") -}}
+    {{- range . -}}
+        {{- partial "assets/script.html" (printf "js/features/decoration/%s.js" .name) -}}
+    {{- end -}}
+{{- end -}}
 {{- partial "assets/script.html" "js/site.js" -}}
 {{- if .IsHome -}}
     {{- partial "assets/style.html" "css/features/profile.css" -}}

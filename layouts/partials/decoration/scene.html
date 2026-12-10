@@ -1,0 +1,46 @@
+{{- $known := slice "christmas" "newyear" -}}
+{{- $config := site.Params.decoration | default dict -}}
+{{- $auto := $config.auto | default false -}}
+{{- $entries := slice -}}
+{{- if $auto -}}
+    {{- range $key, $dates := ($config.scenes | default dict) -}}
+        {{- $entries = $entries | append (dict "name" (lower $key) "dates" $dates) -}}
+    {{- end -}}
+{{- else -}}
+    {{- $entries = $entries | append (dict "name" (lower (string ($config.scene | default "none"))) "dates" dict) -}}
+{{- end -}}
+{{- $digits := dict "0" 0 "1" 1 "2" 2 "3" 3 "4" 4 "5" 5 "6" 6 "7" 7 "8" 8 "9" 9 -}}
+{{- $scenes := slice -}}
+{{- range $entry := $entries -}}
+    {{- $name := $entry.name -}}
+    {{- if not (in $known $name) -}}
+        {{- if ne $name "none" -}}
+            {{- warnf "Unknown decoration scene %q; use none, christmas or newyear" $name -}}
+        {{- end -}}
+    {{- else if not $auto -}}
+        {{- $scenes = $scenes | append (dict "name" $name) -}}
+    {{- else -}}
+        {{- $scene := dict "name" $name -}}
+        {{- $valid := true -}}
+        {{- range $field := slice "start" "end" -}}
+            {{- $raw := string (index $entry.dates $field | default "") -}}
+            {{- $value := replaceRE "[^0-9]" "" $raw -}}
+            {{- $month := 0 -}}
+            {{- $day := 0 -}}
+            {{- if eq (len $value) 4 -}}
+                {{- $month = add (mul (index $digits (substr $value 0 1)) 10) (index $digits (substr $value 1 1)) -}}
+                {{- $day = add (mul (index $digits (substr $value 2 1)) 10) (index $digits (substr $value 3 1)) -}}
+            {{- end -}}
+            {{- if and (ge $month 1) (le $month 12) (ge $day 1) (le $day 31) -}}
+                {{- $scene = merge $scene (dict $field (add (mul $month 100) $day)) -}}
+            {{- else -}}
+                {{- warnf "Invalid decoration date %q for scene %q (%s); use MM-DD" $raw $name $field -}}
+                {{- $valid = false -}}
+            {{- end -}}
+        {{- end -}}
+        {{- if $valid -}}
+            {{- $scenes = $scenes | append $scene -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}
+{{- return $scenes -}}

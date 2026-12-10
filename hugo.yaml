@@ -149,6 +149,20 @@ params:
   # other
   # Front-end interaction only; linked resources remain publicly accessible.
   orbitPassphrase: "biglonglong"
+
+  # scene: none | christmas | newyear
+  # auto: gate by visitor's local date; false always shows the scene
+  # scenes.<name>.start/end: optional MM-DD overrides, cross-year allowed
+  decoration:
+    scene: "none"
+    auto: true
+    scenes:
+      christmas:
+        start: "12-10"
+        end: "12-31"
+      newyear:
+        start: "01-01"
+        end: "01-20"
   
   socialIcons:
     - name: email
