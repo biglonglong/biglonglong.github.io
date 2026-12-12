@@ -33,9 +33,13 @@ body[class*="decoration-"] {
     translate: -50% 0;
 }
 
-.header.scrolled .decoration-live * {
+.header.scrolled .decoration-live *,
+.decoration-offscreen .decoration-avatar *,
+:is(.decoration-page-hidden, .decoration-dialog-open) :is(.decoration-live, .decoration-avatar) * {
     animation-play-state: paused;
 }
+
+body.decoration-dialog-open { overflow: hidden; }
 
 body[class*="decoration-"] .main {
     padding-top: calc(var(--gap) + var(--decoration-clearance, 0px));
@@ -84,9 +88,13 @@ body[class*="decoration-"] .main {
 .decoration-canvas {
     position: fixed;
     inset: 0;
+    width: 100%;
+    height: 100%;
     z-index: 45;
     pointer-events: none;
 }
+
+.decoration-canvas[hidden] { display: none; }
 
 /* star-chart language shared by every scene: thin lines, glowing nodes, travelling signals */
 .decoration-line {

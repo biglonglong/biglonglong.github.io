@@ -33,11 +33,165 @@ body.decoration-christmas.dark {
     display: block;
 }
 
-.christmas-tree { --decoration-corner-ratio: 320 / 440; }
-.christmas-snowman { --decoration-corner-ratio: 320 / 300; }
-.christmas-garland { --decoration-line-width: 1.2; }
+.christmas-tree {
+    --decoration-corner-ratio: 320 / 440;
+    --decoration-warm: #ad752d;
+    --decoration-warm-halo: #e8b660;
+    --decoration-ember: #9e4654;
+    --decoration-cool: #3d6a54;
+    --christmas-tree-shadow: #3d6852;
+    --christmas-tree-wire: #3d6a54;
+    --christmas-tree-star: #c38b40;
+}
+
+body.dark .christmas-tree {
+    --decoration-warm: #e3b367;
+    --decoration-warm-halo: #ffd19a;
+    --decoration-ember: #c97b84;
+    --decoration-cool: #78a58a;
+    --christmas-tree-shadow: #537e64;
+    --christmas-tree-wire: #8abe9b;
+    --christmas-tree-star: #ffe6ad;
+}
+
+.christmas-tree-ring { stroke: var(--christmas-tree-shadow); stroke-opacity: .3; }
+
+.christmas-tree-needles {
+    fill: none;
+    stroke: var(--christmas-tree-shadow);
+    stroke-width: 1.15;
+    stroke-opacity: .65;
+    stroke-linecap: round;
+}
+.christmas-tree-wire--back,
+.christmas-tree-wire--front { stroke: var(--christmas-tree-wire); }
+.christmas-tree-wire--back { stroke-opacity: .5; stroke-width: .68; }
+.christmas-tree-wire--front { stroke-opacity: .88; stroke-width: 1; }
+.christmas-tree-star {
+    fill: var(--christmas-tree-star);
+    opacity: .92;
+    animation: christmas-tree-starlight 3.2s ease-out infinite;
+}
+.christmas-tree-star-detail { stroke: #fff2cf; stroke-width: .86; opacity: .7; }
+.christmas-tree-star-halo { opacity: .45; }
+.christmas-tree-star-detail,
+.christmas-tree-star-halo { animation: christmas-tree-star-glint 3.2s ease-out infinite; }
+
+.christmas-tree-lamp {
+    fill: var(--christmas-tree-wire);
+    stroke: var(--christmas-tree-wire);
+    stroke-opacity: .55;
+    stroke-width: .65;
+    opacity: .85;
+    animation: christmas-tree-lamplight 8s ease-in-out calc(var(--christmas-phase) * -.6s) infinite;
+}
+
+.christmas-tree-particle {
+    fill: var(--christmas-tree-wire);
+    opacity: 0;
+    animation: christmas-tree-drift 8s linear calc(var(--christmas-phase) * -.6s) infinite;
+}
+
+@keyframes christmas-tree-starlight {
+    0%, 19%, 48%, 100% { opacity: .48; }
+    25% { opacity: 1; }
+}
+
+@keyframes christmas-tree-star-glint {
+    0%, 19%, 48%, 100% { opacity: .18; }
+    25% { opacity: 1; }
+}
+
+@keyframes christmas-tree-lamplight {
+    0%, 29%, 100% { opacity: .66; }
+    13% { opacity: 1; }
+}
+
+@keyframes christmas-tree-drift {
+    0%, 9% { opacity: 0; transform: translate(0, 0); }
+    14% { opacity: .72; }
+    22% { opacity: .4; }
+    37%, 100% { opacity: 0; transform: translate(var(--christmas-drift), var(--christmas-rise)); }
+}
+
+.christmas-snowman {
+    --decoration-corner-ratio: 320 / 300;
+    --christmas-snow-lit: #fafbfd;
+    --christmas-snow-mid: #e9f0f2;
+    --christmas-snow-shade: #aebfc9;
+    --christmas-snow-edge: #718b9e;
+    --christmas-snow-charcoal: #48515a;
+    --christmas-snow-twig: #80604b;
+    --christmas-snow-nose: #c88854;
+    --christmas-wool-lit: #b96272;
+    --christmas-wool-shade: #783d50;
+    --christmas-wool-stitch: #f2bac0;
+}
+
+body.dark .christmas-snowman {
+    --christmas-snow-lit: #f3f5f2;
+    --christmas-snow-mid: #cdd6d6;
+    --christmas-snow-shade: #a4b0b2;
+    --christmas-snow-edge: #b1bfc0;
+    --christmas-snow-charcoal: #30383c;
+    --christmas-snow-twig: #a18b77;
+    --christmas-snow-nose: #dca075;
+    --christmas-wool-lit: #c47779;
+    --christmas-wool-shade: #8d4b51;
+    --christmas-wool-stitch: #e9aeb1;
+    --christmas-snow-mist: #aebfbd;
+    --christmas-snow-mist-opacity: .46;
+}
+
+.christmas-snow-mist { opacity: var(--christmas-snow-mist-opacity, 1); }
+
+.christmas-garland {
+    --decoration-line-width: 1.2;
+    --decoration-ink: #786c59;
+    --decoration-warm: #ad752d;
+    --decoration-warm-halo: #e8b660;
+    --decoration-ember: #9e4654;
+    --decoration-cool: #3d6a54;
+    --christmas-filament: #d19c49;
+}
+
+body.dark .christmas-garland {
+    --decoration-ink: #b1a390;
+    --decoration-warm: #e3b367;
+    --decoration-warm-halo: #ffd19a;
+    --decoration-ember: #c97b84;
+    --decoration-cool: #78a58a;
+    --christmas-filament: #ffe7ba;
+}
+
+.christmas-wire {
+    stroke: var(--decoration-cool);
+    stroke-opacity: .62;
+    stroke-width: .9;
+}
+
+.christmas-wire-light { opacity: .78; }
+.christmas-wire-dust { fill: var(--decoration-warm); opacity: .28; }
+
+.christmas-wire-socket { fill: var(--decoration-ink); opacity: .78; }
+.christmas-wire-bulb { fill: var(--decoration-tone); fill-opacity: .48; stroke: var(--decoration-tone); stroke-opacity: .88; stroke-width: .65; }
+.christmas-wire-filament { fill: var(--christmas-filament); opacity: .85; }
+.christmas-wire-reflection { fill: #fff4df; opacity: .83; }
+.christmas-wire-lamp:not(.decoration-tone--warm) { --christmas-filament: var(--decoration-tone); }
+
+.christmas-wire-shimmer {
+    opacity: .36;
+    animation: christmas-wire-shimmer 8s ease-in-out calc(var(--christmas-phase) * -.6s) infinite;
+}
+
+.christmas-wire-highlight { fill: #fff4df; }
+
+@keyframes christmas-wire-shimmer {
+    0%, 29%, 100% { opacity: .28; }
+    12% { opacity: .94; }
+}
+
 .christmas-ornament { --decoration-line-width: 1.3; }
-.christmas-antlers { --decoration-line-width: 1.3; }
 
 .christmas-twinkle { animation: christmas-twinkle 3.6s ease-in-out infinite; }
 .christmas-twinkle--1 { animation-duration: 4.4s; animation-delay: -.9s; }
@@ -45,19 +199,66 @@ body.decoration-christmas.dark {
 .christmas-twinkle--3 { animation-duration: 5.2s; animation-delay: -2.6s; }
 .christmas-twinkle--4 { animation-duration: 3.9s; animation-delay: -.4s; }
 
-.christmas-pulse { animation: christmas-pulse 4.8s ease-in-out infinite; }
+/* star-chart sparkles: mostly dim, with short sharp flashes */
+.christmas-glint {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: christmas-glint 5.4s ease-in-out infinite;
+}
 
-.christmas-swing { animation: christmas-sway 4.8s ease-in-out infinite alternate; }
-.christmas-swing--1 { animation-duration: 5.6s; animation-delay: -1.6s; }
-.christmas-swing--2 { animation-duration: 4.1s; animation-delay: -3.3s; }
-.christmas-swing--3 { animation-duration: 6.3s; animation-delay: -.9s; }
+.christmas-glint--1 { animation-duration: 4.6s; animation-delay: -1.4s; }
+.christmas-glint--2 { animation-duration: 6.1s; animation-delay: -3.2s; }
+.christmas-glint--3 { animation-duration: 5.0s; animation-delay: -.6s; }
+.christmas-glint--slow { animation-duration: 4.2s; }
 
-.christmas-wave { animation: christmas-wave 3.4s ease-in-out infinite; }
-.christmas-flutter { animation: christmas-flutter 2.6s ease-in-out infinite alternate; }
+.christmas-flare { animation: christmas-flare 5.2s ease-in-out infinite; }
 
-.christmas-signal--quick { animation-duration: 6.5s; }
+/* glass ornaments: translucent body, bright rim, reflected light */
+.christmas-glass-body { fill: var(--decoration-tone, var(--decoration-warm)); fill-opacity: .15; }
+.christmas-glass-rim { fill: none; stroke: var(--decoration-tone, var(--decoration-warm)); stroke-opacity: .85; stroke-width: .8; }
+.christmas-glass-light { fill: none; stroke: var(--decoration-star); stroke-opacity: .32; stroke-width: .7; stroke-linecap: round; }
+.christmas-glass-shine { fill: var(--decoration-star); fill-opacity: .72; }
+.christmas-glass-cap { fill: var(--decoration-warm); fill-opacity: .85; }
+.christmas-glass-loop { fill: none; stroke: var(--decoration-warm); stroke-opacity: .6; stroke-width: .7; }
+.christmas-bell { fill: var(--decoration-warm); fill-opacity: .2; stroke: var(--decoration-warm); stroke-opacity: .9; }
+.christmas-bell-light { fill: none; stroke: var(--decoration-star); stroke-opacity: .4; stroke-width: .7; stroke-linecap: round; }
+
+/* Translucent frost, with most of the contrast in the face and stitched trim. */
+.christmas-snow-rim { fill: none; stroke: var(--christmas-snow-edge); stroke-opacity: .48; stroke-width: .85; }
+.christmas-snow-light { fill: none; stroke: var(--christmas-snow-lit); stroke-opacity: .48; stroke-width: .8; stroke-linecap: round; }
+.christmas-snow-grain { fill: var(--christmas-snow-edge); fill-opacity: .28; }
+.christmas-snow-ground { fill: none; stroke: var(--christmas-snow-edge); stroke-width: .95; stroke-opacity: .32; }
+.christmas-snow-charcoal { fill: var(--christmas-snow-charcoal); fill-opacity: .9; }
+.christmas-snow-fleck { fill: var(--christmas-snow-lit); fill-opacity: .55; }
+.christmas-snow-blush { fill: var(--christmas-wool-lit); fill-opacity: .18; }
+.christmas-snow-nose { fill: var(--christmas-snow-nose); fill-opacity: .88; }
+.christmas-snow-smile,
+.christmas-snow-twig,
+.christmas-snow-stitch { fill: none; stroke-linecap: round; }
+.christmas-snow-smile { stroke: var(--christmas-snow-charcoal); stroke-width: 1.05; stroke-opacity: .86; }
+.christmas-snow-twig { stroke: var(--christmas-snow-twig); stroke-width: 1.45; stroke-opacity: .72; }
+.christmas-snow-stitch { stroke: var(--christmas-wool-stitch); stroke-opacity: .62; stroke-width: .9; stroke-dasharray: 1.3 2; }
+.christmas-snow-hat,
+.christmas-snow-scarf {
+    fill: url(#christmas-snowman-wool);
+    fill-opacity: .58;
+    stroke: var(--christmas-wool-shade);
+    stroke-opacity: .68;
+    stroke-width: .85;
+    stroke-linejoin: round;
+}
+.christmas-snow-fur { fill: var(--christmas-snow-lit); fill-opacity: .55; stroke: var(--christmas-snow-edge); stroke-opacity: .43; stroke-width: .7; }
+
+.christmas-swing { animation: christmas-sway 7.4s cubic-bezier(.42, 0, .58, 1) infinite; }
+.christmas-swing--1 { animation-duration: 8.2s; animation-delay: -1.6s; }
+.christmas-swing--2 { animation-duration: 6.3s; animation-delay: -3.3s; }
+.christmas-swing--3 { animation-duration: 9s; animation-delay: -.9s; }
+
+.christmas-wave { animation: christmas-wave 9s ease-in-out infinite; }
+.christmas-flutter { animation: christmas-flutter 4.8s ease-in-out infinite alternate; }
 
 .decoration-christmas .christmas-antlers {
+    --decoration-line-width: 1.3;
     width: 68%;
     left: 14%;
     top: -28%;
@@ -88,26 +289,34 @@ body.decoration-christmas.dark {
     50% { opacity: .25; }
 }
 
-@keyframes christmas-pulse {
-    0%, 100% { opacity: .55; }
-    50% { opacity: 1; }
+@keyframes christmas-glint {
+    0%, 28%, 62%, 100% { opacity: .24; transform: scale(.81); }
+    44% { opacity: .91; transform: scale(1.07); }
+}
+
+@keyframes christmas-flare {
+    0%, 31%, 67%, 100% { opacity: .47; transform: scale(.95); }
+    48% { opacity: .9; transform: scale(1.05); }
 }
 
 @keyframes christmas-sway {
-    from { transform: rotate(-2.6deg); }
-    to { transform: rotate(2.6deg); }
+    0%, 100% { transform: rotate(-2deg); }
+    16% { transform: rotate(1.6deg); }
+    33% { transform: rotate(-2.4deg); }
+    52% { transform: rotate(1deg); }
+    68% { transform: rotate(2.6deg); }
+    84% { transform: rotate(-.8deg); }
 }
 
 @keyframes christmas-wave {
-    0%, 40%, 92%, 100% { transform: none; }
-    48%, 64% { transform: rotate(-14deg); }
-    56%, 72% { transform: rotate(8deg); }
-    80% { transform: rotate(-10deg); }
+    0%, 52%, 77%, 100% { transform: none; }
+    59%, 70% { transform: rotate(8deg); }
+    65% { transform: rotate(-2deg); }
 }
 
 @keyframes christmas-flutter {
-    from { transform: rotate(3deg); }
-    to { transform: rotate(-9deg); }
+    from { transform: rotate(2deg); }
+    to { transform: rotate(-5deg); }
 }
 
 @media (max-width: 768px) {

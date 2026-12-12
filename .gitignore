@@ -1,5 +1,6 @@
 # Hugo stuff
 public/
+resources/
 .hugo_build.lock
 
 # Local review material and test artifacts

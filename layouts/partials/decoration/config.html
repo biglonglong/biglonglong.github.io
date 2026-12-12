@@ -1,0 +1,48 @@
+{{- $known := slice "birthday" "christmas" "chunjie" -}}
+{{- $raw := .Params.decoration -}}
+{{- $config := dict "mode" "off" -}}
+{{- if ne $raw nil -}}
+    {{- if not (reflect.IsMap $raw) -}}
+        {{- errorf "params.decoration must be a map with mode: off, auto or manual" -}}
+    {{- else -}}
+        {{- range $key, $_ := $raw -}}
+            {{- if not (in (slice "mode" "scene" "rules") $key) -}}
+                {{- errorf "Unknown params.decoration option %q; use mode, scene or rules" $key -}}
+            {{- end -}}
+        {{- end -}}
+        {{- $mode := "off" -}}
+        {{- if isset $raw "mode" -}}{{- $mode = $raw.mode -}}{{- end -}}
+        {{- /* Hugo's YAML decoder reads unquoted `off` as boolean false. */ -}}
+        {{- if and (eq (printf "%T" $mode) "bool") (not $mode) -}}{{- $mode = "off" -}}{{- end -}}
+        {{- if not (and (eq (printf "%T" $mode) "string") (in (slice "off" "auto" "manual") $mode)) -}}
+            {{- errorf "Invalid params.decoration.mode: %v; use off, auto or manual" $mode -}}
+        {{- else -}}
+            {{- if and (ne $mode "manual") (isset $raw "scene") -}}
+                {{- errorf "params.decoration.scene is only valid in manual mode" -}}
+            {{- end -}}
+            {{- if and (ne $mode "auto") (isset $raw "rules") -}}
+                {{- errorf "params.decoration.rules is only valid in auto mode" -}}
+            {{- end -}}
+            {{- if eq $mode "manual" -}}
+                {{- if not (and (eq (printf "%T" $raw.scene) "string") (in $known $raw.scene)) -}}
+                    {{- errorf "Manual decoration requires a valid scene: %s" (delimit $known ", ") -}}
+                {{- else -}}
+                    {{- $config = dict "mode" $mode "scene" $raw.scene -}}
+                {{- end -}}
+            {{- else if eq $mode "auto" -}}
+                {{- if not (and (reflect.IsSlice $raw.rules) $raw.rules) -}}
+                    {{- errorf "Automatic decoration requires a non-empty ordered list in params.decoration.rules" -}}
+                {{- else -}}
+                    {{- $rules := slice -}}
+                    {{- range $index, $rule := $raw.rules -}}
+                        {{- with partial "decoration/rule.html" (dict "rule" $rule "index" $index "known" $known) -}}
+                            {{- $rules = $rules | append . -}}
+                        {{- end -}}
+                    {{- end -}}
+                    {{- $config = dict "mode" $mode "rules" $rules -}}
+                {{- end -}}
+            {{- end -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}
+{{- return $config -}}

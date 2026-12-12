@@ -1,0 +1,205 @@
+<svg class="xm-flight" aria-hidden="true" focusable="false" hidden>
+    <defs>
+        <linearGradient id="xm-wake-gold" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#edc078" stop-opacity="0"/>
+            <stop offset=".48" stop-color="#edc078" stop-opacity=".23"/>
+            <stop offset="1" stop-color="#ffeac1" stop-opacity=".88"/>
+        </linearGradient>
+        <linearGradient id="xm-deer-coat" x2=".26" y2="1">
+            <stop stop-color="#d79e57"/>
+            <stop offset=".66" stop-color="#b77940"/>
+            <stop offset="1" stop-color="#8e5630"/>
+        </linearGradient>
+        <linearGradient id="xm-sleigh-lacquer" x2=".22" y2="1">
+            <stop stop-color="#bd4551"/>
+            <stop offset="1" stop-color="#842638"/>
+        </linearGradient>
+    </defs>
+    <g class="xm-wake">
+        <path class="xm-wake__ribbon"/>
+        <path class="xm-wake__ribbon xm-wake__ribbon--echo"/>
+        {{- range seq 0 19 }}
+        <circle class="xm-wake__snow" r="{{ if eq (mod . 4) 0 }}1.45{{ else }}.85{{ end }}"/>
+        {{- end }}
+    </g>
+    <g class="xm-sleigh">
+        <g transform="translate(-98 -111)">
+            <path class="wm-line xm-sleigh-reins" d="M152 112Q194 119 247 94M152 117Q199 122 246 99"/>
+
+            <g class="wm-deer">
+                <g transform="translate(217 102)"><path class="wm-deer-line xm-deer-leg xm-deer-leg--far" d="M0 0-4 16 4 34"/></g>
+                <g transform="translate(241 99)"><path class="wm-deer-line xm-deer-leg xm-deer-leg--far xm-deer-leg--fore" d="M0 0 4 15-7 32"/></g>
+                <path d="M200 96C196 84 204 74 218 72C232 70 246 72 252 78C258 84 258 94 253 100C248 106 238 108 226 107L210 105C202 104 200 101 200 96Z"/>
+                <path d="M246 80L260 66L270 72L261 92C257 98 251 101 246 100Z"/>
+                <g transform="translate(263 71)"><g class="xm-deer-head">
+                    <path d="M-3-5C-1-16 7-22 17-19C26-16 28-7 22-1C16 5 3 4-2-1Z"/>
+                    <path d="M1-13-1-24 8-18Z"/>
+                    <path class="wm-deer-line" stroke-width="3" d="M5-19C1-29 3-38 10-44M6-28-4-36M8-34 16-42M1-24-8-28"/>
+                    <circle class="wm-paper" cx="17" cy="-11" r="1.6"/>
+                    <circle class="wm-accent" cx="27" cy="-5" r="2.8"/>
+                </g></g>
+                <path d="M200 92C192 88 186 92 184 100C190 97 196 99 201 104Z"/>
+                <g transform="translate(207 103)"><path class="wm-deer-line xm-deer-leg" d="M0 0-4 15-22 26"/></g>
+                <g transform="translate(248 99)"><path class="wm-deer-line xm-deer-leg xm-deer-leg--fore" d="M0 0 10 13 15 33"/></g>
+                <path class="xm-deer-harness" d="M254 72q6 11 7 19l-7 5"/>
+                <path class="xm-deer-highlight" d="M205 86q8-10 23-9"/>
+            </g>
+
+            <g class="xm-sleigh-carriage">
+                <path class="wm-line xm-sleigh-runner xm-sleigh-runner--far" d="M79 145C108 151 147 141 162 126"/>
+                <path class="wm-line xm-sleigh-runner" d="M74 145C73 149 79 151 88 151C116 154 142 148 158 134C165 128 166 120 160 116"/>
+                <path class="wm-line" d="M92 130L88 146M134 129L138 145"/>
+                <path class="wm-accent xm-sleigh-lacquer" d="M146 108C150 116 148 124 140 129L94 132C85 132 80 126 80 118C80 106 86 96 96 92C90 88 88 82 91 77C96 74 102 78 103 84L134 90C141 92 144 98 146 108Z"/>
+                <path class="wm-line xm-sleigh-inlay" d="M87 118q20 9 53-1m-44 8 34-2"/>
+                <path class="wm-cut-stroke" d="M84 110C88 104 94 100 101 97"/>
+                <g class="xm-sleigh-rider">
+                    <path class="wm-ink" d="M112 94C110 83 116 74 126 72C134 71 140 77 140 86L140 96Z"/>
+                    <circle class="wm-paper" cx="131" cy="61" r="7"/>
+                    <circle class="wm-ink" cx="128.5" cy="61" r=".9"/>
+                    <circle class="wm-ink" cx="133.5" cy="61" r=".9"/>
+                    <path class="wm-paper" d="M123 64C126 73 137 73 140 64Z"/>
+                    <path class="wm-accent" d="M121 57C123 46 134 40 144 44C137 50 133 54 135 60Z"/>
+                    <circle class="wm-paper" cx="145" cy="43" r="2.8"/>
+                    <path class="wm-cut-stroke" d="M140 87C146 85 149 90 151 95"/>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>
+
+<div class="xm-stage">
+<button class="xm-artifact xm-trigger xm-gift" type="button" aria-label="拆开圣诞礼物" aria-haspopup="dialog" aria-controls="xm-christmas-gift" disabled>
+    <span class="xm-gift__halo" aria-hidden="true"></span>
+    <span class="xm-gift__box" aria-hidden="true">
+        <svg class="xm-gift__svg" viewBox="0 0 200 200" focusable="false">
+            <g class="xm-gift__body">
+                <path class="xm-gift__inside" d="M46 88Q100 76 154 88L151 100H49Z"/>
+                <defs><g id="xm-gift-front">
+                    <rect fill="var(--wm-accent)" x="46" y="88" width="108" height="80" rx="6"/>
+                    <g fill="none" stroke="var(--wm-paper)" stroke-width="3.2" stroke-linecap="round">
+                        <path d="M62 132V150M54.4 137L69.6 145M54.4 145L69.6 137"/>
+                        <path d="M138 132V150M130.4 137L145.6 145M130.4 145L145.6 137"/>
+                    </g>
+                    <circle fill="var(--wm-gold)" cx="62" cy="141" r="2.6"/>
+                    <circle fill="var(--wm-gold)" cx="138" cy="141" r="2.6"/>
+                    <rect fill="var(--wm-gold)" x="46" y="103" width="108" height="14"/>
+                    <rect fill="var(--wm-ink)" x="46" y="88" width="108" height="4" opacity=".22"/>
+                    <rect fill="var(--wm-gold)" x="93" y="88" width="14" height="80"/>
+                </g></defs>
+                <use href="#xm-gift-front" class="xm-gift__front"/>
+            </g>
+            <g class="xm-gift__lid">
+                <rect class="wm-accent" x="38" y="64" width="124" height="26" rx="5"/>
+                <circle class="wm-paper" cx="56" cy="77" r="1.8"/>
+                <circle class="wm-paper" cx="144" cy="77" r="1.8"/>
+                <rect class="wm-gold" x="93" y="64" width="14" height="26"/>
+                <path class="wm-gold" d="M100 62C90 48 70 45 63 55C57 64 72 74 100 68ZM100 62C110 48 130 45 137 55C143 64 128 74 100 68ZM96 70L86 100L76 98L88 68ZM104 70L114 100L124 98L112 68Z"/>
+                <circle class="wm-gold" cx="100" cy="66" r="7"/>
+                <circle class="wm-paper" cx="100" cy="66" r="2.4"/>
+            </g>
+        </svg>
+        <span class="xm-gift__spark xm-gift__spark--1"></span>
+        <span class="xm-gift__spark xm-gift__spark--2"></span>
+        <span class="xm-gift__spark xm-gift__spark--3"></span>
+    </span>
+</button>
+<svg class="xm-gift-rim xm-gift" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+    <use href="#xm-gift-front"/>
+</svg>
+
+<article class="xm-card" id="xm-christmas-gift" role="dialog" aria-modal="true" aria-label="圣诞快乐" aria-hidden="true" inert>
+    <button class="xm-close" type="button" aria-label="收起圣诞祝福"><span aria-hidden="true">&times;</span></button>
+    <div class="xm-globe-window" aria-hidden="true">
+    <svg class="xm-globe" viewBox="0 0 280 286" focusable="false">
+        <defs>
+            <clipPath id="xm-globe-boundary"><circle cx="140" cy="122" r="104"/></clipPath>
+            <linearGradient id="xm-globe-night" x2=".3" y2="1">
+                <stop stop-color="#132932"/><stop offset=".62" stop-color="#23504d"/><stop offset="1" stop-color="#467168"/>
+            </linearGradient>
+            <radialGradient id="xm-globe-moonlight">
+                <stop stop-color="#fbe0a3" stop-opacity=".4"/><stop offset="1" stop-color="#fbe0a3" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="xm-globe-snowbank" x2=".15" y2="1">
+                <stop stop-color="#f7efdf"/><stop offset="1" stop-color="#a3bdbb"/>
+            </linearGradient>
+            <linearGradient id="xm-globe-glass" x2=".84" y2="1">
+                <stop stop-color="#f9f4df"/><stop offset=".26" stop-color="#c7dcdc" stop-opacity=".6"/>
+                <stop offset=".58" stop-color="#b4d9d5" stop-opacity=".23"/><stop offset="1" stop-color="#e3f3e9" stop-opacity=".85"/>
+            </linearGradient>
+            <linearGradient id="xm-globe-base" x1="0" x2="1" y1="0" y2=".3">
+                <stop stop-color="#2c211f"/><stop offset=".34" stop-color="#583b31"/><stop offset=".65" stop-color="#45302b"/><stop offset="1" stop-color="#261c1d"/>
+            </linearGradient>
+            <linearGradient id="xm-globe-brass" x1="0" x2="1" y1="0" y2="0">
+                <stop stop-color="#8d6c4a"/><stop offset=".37" stop-color="#dec292"/><stop offset="1" stop-color="#846347"/>
+            </linearGradient>
+            <g id="xm-globe-pine">
+                <path d="M0-48 9-31 5-32 14-17 8-19 18-3Q7 3 2 0V5h-4V0q-7 2-16-3l9-15-5 1 9-15-4 1Z" fill="currentColor"/>
+                <path d="M0-45 5-32 1-34-5-32ZM-3-26l-6 8 7-2 9 3-7-6ZM-5-13l-8 10 11-2 12 2-8-7Z" fill="#eff1e5" opacity=".72"/>
+            </g>
+        </defs>
+
+        <g clip-path="url(#xm-globe-boundary)">
+            <circle cx="140" cy="122" r="104" fill="url(#xm-globe-night)"/>
+            <circle cx="184" cy="76" r="39" fill="url(#xm-globe-moonlight)"/>
+            <circle cx="184" cy="76" r="13.5" fill="#f5ddb2"/>
+            <g class="xm-globe__sleigh-shadow">
+                <path d="M0-5q-4-3-3-6 2-4 6-3 2 0 3 3l7 1q1-3 4-4l3-1q4 0 5 4l3 2-5 3-4-4-1 5Z"/>
+                <path d="M15-14q1-6 7-7l4 2-5 1-2 5Z"/>
+                <path d="M-4-7q13 4 32 0 0 8-11 9H5Q-2 2-4-7Z"/>
+                <path class="xm-globe__sleigh-lines" d="M4 1v4m13-4 2 3M-3 3q0 3 5 3h17q9 0 12-7m-5-8q7 2 19-1"/>
+                <path d="M36-7q-3-5 3-7l10-1 5 2 5-8 4 1 4 3-2 3-6 1-4 7q-6 3-13 1l-4-1-6 1Z"/>
+                <path class="xm-globe__sleigh-lines" d="m59-20 1-6 4-3m-4 4-3-3m4 2 5-1M41-6l-5 6-4 1m14-7-1 5 5 2m3-8 7 2 4 4m-8-9 7 2 4 3"/>
+            </g>
+            <path d="M41 148q37-20 68-12 29 8 81-14 20-9 49-3v55H38Z" fill="#4b706f"/>
+            <g color="#33605a" opacity=".82">
+                <use href="#xm-globe-pine" transform="translate(58 159) scale(.59)"/>
+                <use href="#xm-globe-pine" transform="translate(80 155) scale(.7)"/>
+                <use href="#xm-globe-pine" transform="translate(105 155) scale(.56)"/>
+                <use href="#xm-globe-pine" transform="translate(206 152) scale(.65)"/>
+                <use href="#xm-globe-pine" transform="translate(222 153) scale(.77)"/>
+            </g>
+            <path d="M28 165q42-22 83-11 37 10 74-3 34-12 72 2v84H27Z" fill="#abc4bc"/>
+            <path d="M29 187q38-21 87-13 44 7 77-9 26-12 66-4v78H29Z" fill="url(#xm-globe-snowbank)"/>
+            <path d="M126 204q17-15 23-22-7-4-6-12 2-4 6-6 1 10 11 16 6 11 32 20Z" fill="#f9f0dc" opacity=".67"/>
+            <g color="#2d594d">
+                <use href="#xm-globe-pine" transform="translate(61 192) scale(1.04)"/>
+                <use href="#xm-globe-pine" transform="translate(88 185) scale(1.23)"/>
+                <use href="#xm-globe-pine" transform="translate(205 184) scale(1.15)"/>
+            </g>
+            <g>
+                <path d="M123 145l21-20 23 20v26h-44Z" fill="#783e45"/>
+                <path d="M144 125l23 20v26l9-6v-23l-19-17Z" fill="#4b3038"/>
+                <path d="M119 147l24-25 26 25-5 3-20-20-21 21Z" fill="#f7ecda"/>
+                <path d="M144 122h14l25 20-14 5Z" fill="#c4d6ce"/>
+                <path d="M164 129v-11h6v16Z" fill="#653d43"/>
+                <path d="M163 118h8v2h-8Z" fill="#eadbca"/>
+                <rect x="130" y="150" width="9" height="10" rx="1" fill="#ffd280"/>
+                <rect x="148" y="150" width="9" height="10" rx="1" fill="#ffe8a8"/>
+                <path d="M134.5 150v10m-4.5-5h9m13.5-5v10m-4.5-5h9" stroke="#783e45" stroke-width=".7"/>
+                <path d="M125 172q21-3 42 0" fill="none" stroke="#f2eddd" stroke-width="2" stroke-linecap="round"/>
+            </g>
+            <g fill="#e9efdc" opacity=".7">
+                <circle cx="64" cy="81" r="1.15"/><circle cx="86" cy="48" r="1.4"/><circle cx="118" cy="77" r=".9"/>
+                <circle cx="128" cy="50" r="1.15"/><circle cx="153" cy="88" r="1.25"/><circle cx="158" cy="48" r=".8"/>
+                <circle cx="208" cy="92" r="1.05"/><circle cx="217" cy="113" r="1.3"/><circle cx="94" cy="101" r="1.2"/>
+            </g>
+            {{- range $i := seq 0 23 }}
+            {{- $x := add 61 (mod (mul $i 37) 159) }}
+            {{- $y := add 61 (mod (add (mul $i 23) (mul $i $i 3)) 134) }}
+            {{- $dx := sub (mod (mul $i 19) 61) 30 }}
+            <circle class="xm-globe__flake" cx="{{ $x }}" cy="{{ $y }}" r="{{ if eq (mod $i 4) 0 }}1.9{{ else }}1.25{{ end }}" style="--xm-flake-x:{{ $dx }}px;--xm-flake-lift:-{{ add 26 (mod (mul $i 17) 52) }}px;--xm-flake-fall:{{ add 39 (mod (mul $i 11) 46) }}px;--xm-flake-delay:{{ mul (mod (mul $i 7) 11) 47 }}ms;--xm-flake-time:{{ add 1900 (mod (mul $i 113) 1250) }}ms"/>
+            {{- end }}
+        </g>
+        <circle cx="140" cy="122" r="104" fill="none" stroke="url(#xm-globe-glass)" stroke-width="2.8"/>
+        <circle cx="140" cy="122" r="99.5" fill="none" stroke="url(#xm-globe-glass)" stroke-opacity=".39"/>
+        <path d="M49 106q10-44 54-67M55 93q6-17 16-29M230 155q-7 23-23 37" fill="none" stroke="#f5f6e7" stroke-opacity=".54" stroke-width="2.6" stroke-linecap="round"/>
+        <g class="xm-globe__pedestal">
+            <path d="M83 221h114l6 16q0 10-63 10t-63-10Z" fill="url(#xm-globe-base)"/>
+            <ellipse cx="140" cy="221" rx="57" ry="7" fill="url(#xm-globe-base)" stroke="url(#xm-globe-brass)" stroke-width="1"/>
+            <path d="M78 237q0 9 62 9t62-9" fill="none" stroke="url(#xm-globe-brass)" stroke-width=".8" stroke-opacity=".64"/>
+            <path d="M93 230q20 4 44 4m28-1q10-.6 19-2" fill="none" stroke="#c09872" stroke-linecap="round" stroke-opacity=".23"/>
+        </g>
+    </svg>
+    </div>
+</article>
+</div>

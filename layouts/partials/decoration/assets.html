@@ -1,0 +1,17 @@
+{{- $name := .name -}}
+{{- $scope := .scope -}}
+{{- $entry := $name -}}
+{{- $styles := slice -}}
+{{- if eq $scope "home" -}}
+    {{- $entry = printf "%s-entrance" $name -}}
+{{- else -}}
+    {{- $styles = $styles | append (resources.Get "css/features/decoration/base.css") -}}
+{{- end -}}
+{{- $path := printf "decoration/%s/%s" $name $scope -}}
+{{- $css := $styles | append (resources.Get (printf "css/features/decoration/%s.css" $entry)) | resources.Concat (printf "%s.css" $path) | minify -}}
+{{- $js := resources.Get (printf "js/features/decoration/%s.js" $entry) | js.Build (dict "format" "esm" "targetPath" (printf "%s.js" $path)) | minify -}}
+{{- if not site.Params.assets.disableFingerprinting -}}
+    {{- $css = $css | fingerprint -}}
+    {{- $js = $js | fingerprint -}}
+{{- end -}}
+{{- return (dict "css" $css "js" $js) -}}

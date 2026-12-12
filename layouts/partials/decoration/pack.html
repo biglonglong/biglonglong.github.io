@@ -1,0 +1,18 @@
+{{- $name := .name -}}
+{{- $scope := .scope -}}
+{{- $assets := partialCached "decoration/assets.html" . site.Language.Lang $name $scope -}}
+{{- $slots := cond (eq $scope "home") (slice "avatar" "entrance") (slice "header" "corners") -}}
+{{- $fragments := slice -}}
+{{- range $slots -}}
+    {{- $markup := partial (printf "decoration/%s.html" $name) (dict "position" .) -}}
+    {{- $fragments = $fragments | append (printf `<template data-decoration-fragment="%s">%s</template>` . $markup) -}}
+{{- end -}}
+{{- $html := resources.FromString (printf "decoration/%s/%s.html" $name $scope) (delimit $fragments "") | minify -}}
+{{- if not site.Params.assets.disableFingerprinting -}}
+    {{- $html = $html | fingerprint -}}
+{{- end -}}
+{{- return (dict
+    "html" (dict "url" $html.RelPermalink "integrity" $html.Data.Integrity)
+    "css" (dict "url" $assets.css.RelPermalink "integrity" $assets.css.Data.Integrity)
+    "js" $assets.js.RelPermalink
+) -}}

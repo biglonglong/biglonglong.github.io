@@ -1,24 +1,25 @@
 import { mountScene } from './runtime.js';
+import { glow, lazySprites, minAlpha, sparkle, sprite } from './sprites.js';
 
 function createRevelry() {
     const palettes = {
         dark: {
-            mote: '214, 224, 255',
+            mote: '255, 214, 170',
             spark: '255, 226, 160',
             shells: [
                 { trail: 'rgb(255, 214, 130)', head: 'rgb(255, 250, 225)' },
-                { trail: 'rgb(255, 160, 152)', head: 'rgb(255, 228, 222)' },
-                { trail: 'rgb(140, 184, 255)', head: 'rgb(226, 238, 255)' }
+                { trail: 'rgb(255, 138, 116)', head: 'rgb(255, 214, 200)' },
+                { trail: 'rgb(134, 214, 172)', head: 'rgb(226, 255, 240)' }
             ],
             gain: 1
         },
         light: {
-            mote: '74, 96, 176',
-            spark: '215, 154, 46',
+            mote: '150, 62, 48',
+            spark: '201, 138, 46',
             shells: [
                 { trail: 'rgb(190, 140, 50)', head: 'rgb(224, 185, 100)' },
-                { trail: 'rgb(200, 96, 100)', head: 'rgb(227, 154, 134)' },
-                { trail: 'rgb(70, 115, 200)', head: 'rgb(120, 160, 230)' }
+                { trail: 'rgb(181, 47, 63)', head: 'rgb(220, 120, 104)' },
+                { trail: 'rgb(47, 127, 95)', head: 'rgb(120, 190, 158)' }
             ],
             gain: 1.15
         }
@@ -32,44 +33,11 @@ function createRevelry() {
     let untilLaunch = 1.1;
     let side = Math.random() < 0.5 ? -1 : 1;
 
-    function glow(ctx, size, color, stops) {
-        const half = size / 2;
-        const gradient = ctx.createRadialGradient(half, half, 0, half, half, half);
-        for (const [offset, alpha] of stops) gradient.addColorStop(offset, `rgba(${color}, ${alpha})`);
-        ctx.fillStyle = gradient;
-        ctx.fillRect(0, 0, size, size);
-    }
-
-    function sprite(size, paint) {
-        const canvas = document.createElement('canvas');
-        canvas.width = canvas.height = size;
-        const ctx = canvas.getContext('2d');
-        if (!ctx) return null;
-        paint(ctx, size);
-        return canvas;
-    }
-
-    const sprites = {};
-    for (const [mode, palette] of Object.entries(palettes)) {
-        sprites[mode] = {
-            mote: sprite(32, (ctx, size) => glow(ctx, size, palette.mote, [[0, 1], [.3, .9], [.62, .28], [1, 0]])),
-            flash: sprite(64, (ctx, size) => glow(ctx, size, palette.spark, [[0, .8], [.3, .32], [1, 0]])),
-            spark: sprite(48, (ctx, size) => {
-                glow(ctx, size, palette.spark, [[0, .5], [.4, .14], [1, 0]]);
-                const centre = size / 2;
-                const tip = size * .1;
-                const waist = size * .06;
-                ctx.fillStyle = `rgba(${palette.spark}, 1)`;
-                ctx.beginPath();
-                ctx.moveTo(centre, tip);
-                ctx.quadraticCurveTo(centre + waist, centre - waist, size - tip, centre);
-                ctx.quadraticCurveTo(centre + waist, centre + waist, centre, size - tip);
-                ctx.quadraticCurveTo(centre - waist, centre + waist, tip, centre);
-                ctx.quadraticCurveTo(centre - waist, centre - waist, centre, tip);
-                ctx.fill();
-            })
-        };
-    }
+    const sprites = lazySprites(palettes, palette => ({
+        mote: sprite(32, (ctx, size) => glow(ctx, size, palette.mote, [[0, 1], [.3, .9], [.62, .28], [1, 0]])),
+        flash: sprite(64, (ctx, size) => glow(ctx, size, palette.spark, [[0, .8], [.3, .32], [1, 0]])),
+        spark: sparkle(48, palette.spark)
+    }));
 
     function launch(width, height, opacityAt) {
         const gutter = Math.min(170, width * 0.12);
@@ -133,10 +101,10 @@ function createRevelry() {
         untilLaunch = 1.1;
     }
 
-    function draw(ctx, { width, height, dt, time, dark, opacityAt }) {
+    function draw(ctx, { width, height, dt, time, dark, opacityAt, inView }) {
         const mode = dark ? 'dark' : 'light';
         const palette = palettes[mode];
-        const art = sprites[mode];
+        const art = sprites(mode);
         if (!art.mote || !art.spark || !art.flash) return;
         const breeze = Math.sin(time * .13) * 4 + Math.sin(time * .047 + 2.1) * 2;
 
@@ -149,8 +117,9 @@ function createRevelry() {
             }
             if (mote.x < -8) mote.x = width + 8;
             else if (mote.x > width + 8) mote.x = -8;
-            const shimmer = .55 + .45 * Math.sin(time * (.6 + mote.radius * .3) + mote.phase) ** 2;
             const size = mote.radius * 2.8;
+            if (!inView(mote.x, mote.y, size / 2)) continue;
+            const shimmer = .55 + .45 * Math.sin(time * (.6 + mote.radius * .3) + mote.phase) ** 2;
             ctx.globalAlpha = Math.min(1, mote.alpha * shimmer * palette.gain * opacityAt(mote.x, mote.y));
             ctx.drawImage(art.mote, mote.x - size / 2, mote.y - size / 2, size, size);
         }
@@ -164,8 +133,13 @@ function createRevelry() {
             }
             if (star.x < -12) star.x = width + 12;
             else if (star.x > width + 12) star.x = -12;
-            const shimmer = .5 + .5 * Math.sin(time * .9 + star.phase) ** 2;
-            ctx.globalAlpha = Math.min(1, star.alpha * shimmer * palette.gain * opacityAt(star.x, star.y));
+            if (!inView(star.x, star.y, star.radius * Math.SQRT2)) continue;
+            const a1 = .5 + .5 * Math.sin(time * .9 + star.phase);
+            const a2 = .5 + .5 * Math.sin(time * 2.1 + star.phase * 2.3);
+            const shimmer = Math.pow(Math.max(0, a1 * .66 + a2 * .5 - .12), 2.2);
+            const alpha = Math.min(1, star.alpha * shimmer * palette.gain * opacityAt(star.x, star.y));
+            if (alpha < minAlpha) continue;
+            ctx.globalAlpha = alpha;
             ctx.save();
             ctx.translate(star.x, star.y);
             ctx.rotate(star.spin * time + star.phase);
@@ -173,10 +147,7 @@ function createRevelry() {
             ctx.restore();
         }
 
-        if (!fireworks) {
-            ctx.globalAlpha = 1;
-            return;
-        }
+        if (!fireworks) return;
 
         untilLaunch -= dt;
         if (untilLaunch <= 0) {
@@ -198,14 +169,15 @@ function createRevelry() {
             }
             const tone = palette.shells[shell.tone];
             const tail = Math.min(26, 6 + climb * 9);
-            ctx.globalAlpha = .5 * opacityAt(shell.x, shell.y);
+            const opacity = opacityAt(shell.x, shell.y);
+            ctx.globalAlpha = .5 * opacity;
             ctx.strokeStyle = tone.trail;
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(shell.x, shell.y + tail);
             ctx.lineTo(shell.x, shell.y);
             ctx.stroke();
-            ctx.globalAlpha = .9 * opacityAt(shell.x, shell.y);
+            ctx.globalAlpha = .9 * opacity;
             ctx.fillStyle = tone.head;
             ctx.beginPath();
             ctx.arc(shell.x, shell.y, 1.3, 0, Math.PI * 2);
@@ -221,10 +193,14 @@ function createRevelry() {
                 continue;
             }
             const size = 36 + 70 * progress;
-            ctx.globalAlpha = .6 * (1 - progress) ** 2 * opacityAt(flash.x, flash.y);
+            if (!inView(flash.x, flash.y, size / 2)) continue;
+            const alpha = .6 * (1 - progress) ** 2 * opacityAt(flash.x, flash.y);
+            if (alpha < minAlpha) continue;
+            ctx.globalAlpha = alpha;
             ctx.drawImage(art.flash, flash.x - size / 2, flash.y - size / 2, size, size);
         }
 
+        if (!sparks.length) return;
         const drag = Math.exp(-1.9 * dt);
         for (let index = sparks.length - 1; index >= 0; index -= 1) {
             const spark = sparks[index];
@@ -239,9 +215,12 @@ function createRevelry() {
             spark.x += spark.vx * dt;
             spark.y += spark.vy * dt;
 
+            const reach = Math.max(Math.abs(spark.vx), Math.abs(spark.vy)) * .11 + 2;
+            if (!inView(spark.x, spark.y, reach)) continue;
             const tone = palette.shells[spark.tone];
             const flicker = progress > .55 ? .55 + .45 * Math.sin(time * 26 + spark.phase) : 1;
             const alpha = (1 - progress) ** 1.3 * flicker * opacityAt(spark.x, spark.y);
+            if (alpha < minAlpha) continue;
             ctx.globalAlpha = alpha * .75;
             ctx.strokeStyle = tone.trail;
             ctx.lineWidth = spark.size;
@@ -261,4 +240,8 @@ function createRevelry() {
     return { resize, draw };
 }
 
-mountScene('newyear', createRevelry);
+export function mount() {
+    mountScene('chunjie', createRevelry);
+}
+
+if (document.body?.dataset.decorationManual === 'chunjie') mount();

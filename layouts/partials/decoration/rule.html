@@ -1,0 +1,40 @@
+{{- $rule := .rule -}}
+{{- $path := printf "params.decoration.rules[%d]" .index -}}
+{{- $result := false -}}
+{{- if not (reflect.IsMap $rule) -}}
+    {{- errorf "%s must be a map with scene, start, end and optional calendar" $path -}}
+{{- else -}}
+    {{- range $key, $_ := $rule -}}
+        {{- if not (in (slice "scene" "calendar" "start" "end") $key) -}}
+            {{- errorf "Unknown option %s.%s" $path $key -}}
+        {{- end -}}
+    {{- end -}}
+    {{- $calendar := "solar" -}}
+    {{- if isset $rule "calendar" -}}{{- $calendar = $rule.calendar -}}{{- end -}}
+    {{- if not (and (eq (printf "%T" $rule.scene) "string") (in .known $rule.scene)) -}}
+        {{- errorf "Invalid %s.scene: %v; use %s" $path $rule.scene (delimit .known ", ") -}}
+    {{- else if not (and (eq (printf "%T" $calendar) "string") (in (slice "solar" "lunar") $calendar)) -}}
+        {{- errorf "Invalid %s.calendar: %v; use solar or lunar" $path $calendar -}}
+    {{- else -}}
+        {{- $maxDays := slice 31 29 31 30 31 30 31 31 30 31 30 31 -}}
+        {{- $dates := dict -}}
+        {{- range $field := slice "start" "end" -}}
+            {{- $date := index $rule $field -}}
+            {{- $mark := 0 -}}
+            {{- if and (eq (printf "%T" $date) "string") (findRE `^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$` $date) -}}
+                {{- $month := int (strings.TrimPrefix "0" (substr $date 0 2)) -}}
+                {{- $day := int (strings.TrimPrefix "0" (substr $date 3 2)) -}}
+                {{- $maxDay := cond (eq $calendar "lunar") 30 (index $maxDays (sub $month 1)) -}}
+                {{- if le $day $maxDay -}}{{- $mark = add (mul 100 $month) $day -}}{{- end -}}
+            {{- end -}}
+            {{- if not $mark -}}
+                {{- errorf "Invalid %s.%s: %v; use a valid %s date in MM-DD format" $path $field $date $calendar -}}
+            {{- end -}}
+            {{- $dates = merge $dates (dict $field $mark) -}}
+        {{- end -}}
+        {{- if and $dates.start $dates.end -}}
+            {{- $result = merge $dates (dict "scene" $rule.scene "calendar" $calendar) -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}
+{{- return $result -}}

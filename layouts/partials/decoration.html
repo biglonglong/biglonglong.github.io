@@ -1,3 +1,6 @@
-{{- range partial "decoration/scene.html" . -}}
-    {{- partial (printf "decoration/%s.html" .name) $ -}}
+{{- $config := partialCached "decoration/config.html" site site.Language.Lang -}}
+{{- if eq $config.mode "manual" -}}
+    {{- partial (printf "decoration/%s.html" $config.scene) . -}}
+{{- else if eq $config.mode "auto" -}}
+    <template data-decoration-slot="{{ .position }}"></template>
 {{- end -}}

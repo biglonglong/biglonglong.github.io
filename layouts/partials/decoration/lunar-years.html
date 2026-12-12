@@ -1,0 +1,34 @@
+{{- $table := .Data.decoration.lunar_months | default dict -}}
+{{- $years := slice -}}
+{{- range seq 1900 2100 -}}
+    {{- $year := printf "%d" . -}}
+    {{- with index $table $year -}}
+        {{- if ne (len .months) 12 -}}
+            {{- errorf "Decoration lunar data: expected 12 regular months for %s" $year -}}
+        {{- end -}}
+        {{- $leap := int .leap -}}
+        {{- $leapLen := int .leapLen -}}
+        {{- if or (lt $leap 0) (gt $leap 12) (and (eq $leap 0) (ne $leapLen 0)) (and (ne $leap 0) (not (in (slice 29 30) $leapLen))) -}}
+            {{- errorf "Decoration lunar data: invalid leap month for %s" $year -}}
+        {{- end -}}
+        {{- $bits := mul $leap 4096 -}}
+        {{- if eq $leapLen 30 -}}
+            {{- $bits = add $bits 65536 -}}
+        {{- end -}}
+        {{- $bit := 1 -}}
+        {{- range .months -}}
+            {{- $length := int . -}}
+            {{- if eq $length 30 -}}
+                {{- $bits = add $bits $bit -}}
+            {{- else if ne $length 29 -}}
+                {{- errorf "Decoration lunar data: invalid month length %v for %s" . $year -}}
+            {{- end -}}
+            {{- $bit = mul $bit 2 -}}
+        {{- end -}}
+        {{- $years = $years | append $bits -}}
+    {{- else -}}
+        {{- errorf "Decoration lunar data: missing year %s in data/decoration/lunar_months.json" $year -}}
+        {{- break -}}
+    {{- end -}}
+{{- end -}}
+{{- return $years -}}

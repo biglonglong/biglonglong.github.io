@@ -1,0 +1,26 @@
+{{- $site := .site -}}
+{{- $packs := dict -}}
+{{- $needsLunar := false -}}
+{{- range .rules -}}
+    {{- $name := .scene -}}
+    {{- if not (isset $packs $name) -}}
+        {{- $pack := dict "page" (partialCached "decoration/pack.html" (dict "name" $name "scope" "page") $site.Language.Lang $name "page") -}}
+        {{- if $.home -}}
+            {{- $pack = merge $pack (dict "home" (partialCached "decoration/pack.html" (dict "name" $name "scope" "home") $site.Language.Lang $name "home")) -}}
+        {{- end -}}
+        {{- $packs = merge $packs (dict $name $pack) -}}
+    {{- end -}}
+    {{- if eq .calendar "lunar" -}}{{- $needsLunar = true -}}{{- end -}}
+{{- end -}}
+{{- $years := slice -}}
+{{- if $needsLunar -}}
+    {{- $years = partialCached "decoration/lunar-years.html" $site $site.Language.Lang -}}
+{{- end -}}
+{{- $params := dict "rules" .rules "packs" $packs "lunarYears" $years -}}
+{{- $kind := cond .home "home" "page" -}}
+{{- $path := printf "decoration/auto-%s-%s.js" $site.Language.Lang $kind -}}
+{{- $loader := resources.Get "js/features/decoration/auto.js" | js.Build (dict "format" "esm" "targetPath" $path "params" $params) | minify -}}
+{{- if not $site.Params.assets.disableFingerprinting -}}
+    {{- $loader = $loader | fingerprint -}}
+{{- end -}}
+{{- return $loader -}}

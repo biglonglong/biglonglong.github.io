@@ -1,0 +1,13 @@
+{{- $config := partialCached "decoration/config.html" site site.Language.Lang -}}
+{{- if eq $config.mode "auto" -}}
+    {{- $loader := partialCached "decoration/loader.html" (dict "site" site "rules" $config.rules "home" .IsHome) site.Language.Lang .IsHome -}}
+    {{- partial "decoration/module.html" $loader -}}
+{{- else if eq $config.mode "manual" -}}
+    {{- $scopes := slice "page" -}}
+    {{- if .IsHome -}}{{- $scopes = $scopes | append "home" -}}{{- end -}}
+    {{- range $scopes -}}
+        {{- $assets := partialCached "decoration/assets.html" (dict "name" $config.scene "scope" .) site.Language.Lang $config.scene . -}}
+        <link rel="stylesheet" href="{{ $assets.css.RelPermalink }}"{{ with $assets.css.Data.Integrity }} integrity="{{ . }}" crossorigin="anonymous"{{ end }}>
+        {{- partial "decoration/module.html" $assets.js -}}
+    {{- end -}}
+{{- end -}}

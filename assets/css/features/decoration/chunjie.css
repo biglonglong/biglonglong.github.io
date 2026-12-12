@@ -1,0 +1,314 @@
+body.decoration-chunjie {
+    --decoration-ink: rgb(126 44 32);
+    --decoration-star: rgb(158 70 40);
+    --decoration-halo: rgb(226 150 72);
+    --decoration-warm: #b3791c;
+    --decoration-warm-halo: rgb(242 186 92);
+    --decoration-ember: #a32331;
+    --decoration-cool: #2f7f5f;
+    --decoration-haze: radial-gradient(ellipse at 0 100%, rgb(181 47 63 / 10%), transparent 30%), radial-gradient(ellipse at 100% 100%, rgb(201 138 46 / 10%), transparent 30%);
+    --decoration-tone-stroke: .95;
+    --decoration-clearance: calc(var(--decoration-header-height) * .34);
+    --chunjie-accent: #a3262f;
+    --chunjie-gold: #c9a25a;
+    --progress-gradient: linear-gradient(90deg, #b52f3f, #d79a2e);
+    --progress-glow: rgb(201 138 46 / 40%);
+}
+
+body.decoration-chunjie :is(.decoration-tone--warm, .decoration-tone--ember, .decoration-tone--cool) {
+    --decoration-tone-fill: .66;
+    --decoration-tone-stroke: 1;
+}
+
+body.decoration-chunjie .decoration-tone--ember { --decoration-tone-fill: .88; }
+body.decoration-chunjie .decoration-tone--warm { --decoration-tone-fill: .62; }
+
+@media (min-width: 900px) {
+    .decoration-chunjie .decoration-corner {
+        width: min(clamp(210px, calc((100vw - 980px) / 2 - 4px), 310px), 42vh);
+    }
+}
+
+body.decoration-chunjie.dark {
+    --decoration-ink: rgb(255 214 196);
+    --decoration-star: rgb(255 235 205);
+    --decoration-halo: rgb(255 190 120);
+    --decoration-warm: #f0c46e;
+    --decoration-warm-halo: rgb(255 208 128);
+    --decoration-ember: #ff8a74;
+    --decoration-cool: #86d6ac;
+    --decoration-haze: radial-gradient(ellipse at 0 100%, rgb(200 70 80 / 16%), transparent 32%), radial-gradient(ellipse at 100% 100%, rgb(220 160 80 / 13%), transparent 30%);
+    --chunjie-accent: #f0cf7a;
+    --chunjie-gold: #d4b785;
+}
+
+body.decoration-chunjie.dark .decoration-tone--ember { --decoration-tone-fill: .76; }
+body.decoration-chunjie.dark .decoration-tone--warm { --decoration-tone-fill: .52; }
+
+.decoration-chunjie .chunjie-lanterns,
+.decoration-chunjie .chunjie-corners,
+.decoration-chunjie .chunjie-plum {
+    display: block;
+}
+
+.chunjie-lanternpost {
+    --decoration-corner-ratio: 320 / 440;
+    --decoration-line-width: 1.9;
+    --chunjie-post-lit: #cd6945;
+    --chunjie-post-mid: #b74735;
+    --chunjie-post-edge: #902b33;
+}
+
+body.dark .chunjie-lanternpost {
+    --chunjie-post-lit: #df8a50;
+    --chunjie-post-mid: #bf533d;
+    --chunjie-post-edge: #762b32;
+}
+
+.chunjie-post-paper { fill: url(#chunjie-post-paper); }
+.chunjie-post-rib { stroke-opacity: .45; }
+
+.chunjie-post-lamp,
+.chunjie-post-tassel {
+    /* Each pivot is the local origin of its SVG wrapper. */
+    transform-box: view-box;
+    transform-origin: 0 0;
+    animation: chunjie-post-sway var(--chunjie-post-period) ease-in-out var(--chunjie-post-phase) infinite;
+}
+
+.chunjie-post-lamp { --chunjie-post-angle: 2deg; }
+.chunjie-post-tassel {
+    --chunjie-post-angle: 1.3deg;
+    animation-delay: calc(var(--chunjie-post-phase) + .45s);
+}
+
+@keyframes chunjie-post-sway {
+    0%, 100% { transform: rotate(calc(-1 * var(--chunjie-post-angle))); }
+    50% { transform: rotate(var(--chunjie-post-angle)); }
+}
+
+.chunjie-firecrackers {
+    --decoration-corner-ratio: 320 / 300;
+    --decoration-line-width: 1.8;
+    --chunjie-cracker-lit: #c24e52;
+    --chunjie-cracker-mid: #a22b3d;
+    --chunjie-cracker-edge: #851e32;
+    --chunjie-firework-gold: #bd8120;
+    --chunjie-firework-red: #b23740;
+    --chunjie-firework-core: #d48b29;
+}
+
+body.dark .chunjie-firecrackers {
+    --chunjie-cracker-lit: #ef8b7a;
+    --chunjie-cracker-mid: #d56960;
+    --chunjie-cracker-edge: #a74951;
+    --chunjie-firework-gold: #f5c679;
+    --chunjie-firework-red: #f48477;
+    --chunjie-firework-core: #fff2c6;
+}
+
+.chunjie-cracker-paper { fill: url(#chunjie-cracker-paper); }
+.chunjie-cracker-ambient { opacity: .42; }
+
+.chunjie-cracker-string {
+    /* The local origin is the branch attachment. */
+    transform-box: view-box;
+    transform-origin: 0 0;
+    animation: chunjie-sway 7.6s ease-in-out -2.1s infinite;
+}
+
+.chunjie-firework {
+    --chunjie-firework-cycle: 12s;
+    color: var(--chunjie-firework-gold);
+    fill: currentColor;
+}
+
+.chunjie-firework-ignition,
+.chunjie-firework-flight,
+.chunjie-firework-flash,
+.chunjie-firework-ember { opacity: 0; }
+
+.chunjie-firework-ignition,
+.chunjie-firework-flight,
+.chunjie-firework-ember {
+    transform-box: view-box;
+    offset-anchor: 0 0;
+}
+
+.chunjie-firework-ignition {
+    fill: var(--chunjie-firework-core);
+    offset-path: path("M-14 3 Q-8 -6 0 0");
+    animation: chunjie-firework-ignite var(--chunjie-firework-cycle) linear infinite;
+}
+
+.chunjie-firework-flight {
+    /* Local flight ends at the airburst group's origin. */
+    offset-path: path("M0 0 C-13 -58 -95 -82 -131 -155");
+    animation: chunjie-firework-launch var(--chunjie-firework-cycle) cubic-bezier(.25, .45, .53, 1) var(--chunjie-firework-delay, 0s) infinite;
+}
+
+.chunjie-firework-head { fill: var(--chunjie-firework-core); }
+
+.chunjie-firework-flash {
+    animation: chunjie-firework-flash var(--chunjie-firework-cycle) ease-out infinite;
+}
+
+.chunjie-firework-ember {
+    offset-path: var(--chunjie-ember-path);
+    animation: chunjie-firework-fall var(--chunjie-firework-cycle) linear infinite;
+}
+
+.chunjie-firework-ember--red { fill: var(--chunjie-firework-red); }
+
+@keyframes chunjie-firework-ignite {
+    0%, 37% { opacity: 0; offset-distance: 0%; }
+    38% { opacity: .95; offset-distance: 0%; }
+    41% { opacity: .68; }
+    43.5% { opacity: 1; offset-distance: 100%; }
+    44%, 100% { opacity: 0; offset-distance: 100%; }
+}
+
+@keyframes chunjie-firework-launch {
+    0%, 43.5% { opacity: 0; offset-distance: 0%; animation-timing-function: step-end; }
+    44% { opacity: var(--chunjie-flight-light, 1); offset-distance: 0%; }
+    52% { opacity: var(--chunjie-flight-light, 1); offset-distance: 100%; }
+    52.4%, 100% { opacity: 0; offset-distance: 100%; }
+}
+
+@keyframes chunjie-firework-flash {
+    0%, 51.9% { opacity: 0; animation-timing-function: step-end; }
+    52% { opacity: 1; }
+    54%, 100% { opacity: 0; }
+}
+
+@keyframes chunjie-firework-fall {
+    0%, 52% { opacity: 0; offset-distance: 0%; animation-timing-function: step-start; }
+    52.4% { opacity: .95; offset-distance: 0%; animation-timing-function: cubic-bezier(.19, .6, .4, 1); }
+    57% { opacity: .81; offset-distance: 53%; }
+    63% { opacity: .52; offset-distance: 77%; }
+    69% { opacity: .17; offset-distance: 92%; }
+    74%, 100% { opacity: 0; offset-distance: 100%; }
+}
+
+.chunjie-lanterns { --decoration-line-width: 2; }
+.chunjie-lanterns .decoration-signal { animation-duration: 15s; opacity: .65; }
+.chunjie-lanterns .chunjie-swing { animation-timing-function: ease-in-out; }
+.chunjie-lanterns .chunjie-swing,
+.chunjie-corners .chunjie-swing { transform-box: fill-box; transform-origin: 50% 0; }
+.chunjie-plum { --decoration-line-width: 1.55; }
+
+.chunjie-twinkle { animation: chunjie-twinkle 3.4s ease-in-out infinite; }
+.chunjie-twinkle--1 { animation-duration: 4.2s; animation-delay: -1.1s; }
+.chunjie-twinkle--2 { animation-duration: 2.9s; animation-delay: -1.9s; }
+.chunjie-twinkle--3 { animation-duration: 5s; animation-delay: -2.7s; }
+.chunjie-twinkle--4 { animation-duration: 3.7s; animation-delay: -.5s; }
+
+.chunjie-glint { transform-box: fill-box; transform-origin: center; animation: chunjie-glint 5.6s ease-in-out infinite; }
+.chunjie-glint--1 { animation-duration: 4.8s; animation-delay: -1.3s; }
+.chunjie-glint--2 { animation-duration: 6.2s; animation-delay: -2.9s; }
+.chunjie-glint--3 { animation-duration: 5.1s; animation-delay: -.6s; }
+
+.chunjie-flare { transform-box: fill-box; transform-origin: center; animation: chunjie-flare 5.8s ease-in-out infinite; }
+
+.chunjie-petal { animation: chunjie-flutter 3.8s ease-in-out infinite alternate; }
+.chunjie-petal--1 { animation-duration: 4.6s; animation-delay: -1.2s; }
+.chunjie-petal--2 { animation-duration: 3.1s; animation-delay: -2.3s; }
+
+.chunjie-swing { animation: chunjie-sway 7.2s cubic-bezier(.42, 0, .58, 1) infinite; }
+.chunjie-swing--1 { animation-duration: 8.4s; animation-delay: -1.8s; }
+.chunjie-swing--2 { animation-duration: 6.1s; animation-delay: -3.4s; }
+.chunjie-swing--3 { animation-duration: 9.2s; animation-delay: -.9s; }
+
+.chunjie-lanternswing { transform-box: fill-box; transform-origin: 50% 0; animation: chunjie-sway 9.6s cubic-bezier(.42, 0, .58, 1) infinite; }
+
+.chunjie-burst { animation: chunjie-breathe 5.4s ease-in-out infinite; }
+.chunjie-burst--late { animation-duration: 6.6s; animation-delay: -2.1s; }
+.chunjie-burst--slow { animation-duration: 4.6s; animation-delay: -3.3s; }
+
+.chunjie-glyph {
+    font-family: var(--cj-hand, "Kaiti SC", "STKaiti", "KaiTi", serif);
+    font-weight: 700;
+    fill: var(--decoration-warm);
+    fill-opacity: .92;
+}
+
+body.decoration-chunjie:not(.dark) .chunjie-glyph {
+    fill: #a0631a;
+    fill-opacity: 1;
+}
+body.decoration-chunjie .chunjie-glyph.chunjie-glyph--ember {
+    fill: var(--decoration-ember);
+    fill-opacity: 1;
+}
+
+.decoration-chunjie .chunjie-plum {
+    width: 74%;
+    left: 8%;
+    top: -34%;
+    transform: rotate(-6deg);
+    transform-origin: 50% 90%;
+}
+
+.decoration-chunjie .planet-face {
+    box-shadow: 0 0 0 1px rgb(201 138 46 / 24%), 0 0 28px rgb(232 168 96 / 10%);
+}
+
+.decoration-chunjie #menu .active {
+    color: var(--chunjie-accent);
+    border-bottom-color: var(--chunjie-gold);
+}
+
+.decoration-chunjie .profile .button {
+    border-color: rgb(201 162 90 / 25%);
+}
+
+.decoration-chunjie .profile .button:is(:hover, :focus-visible) {
+    border-color: var(--chunjie-gold);
+    box-shadow: 0 5px 20px rgb(143 103 65 / 12%);
+}
+
+@keyframes chunjie-twinkle {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .22; }
+}
+
+@keyframes chunjie-glint {
+    0%, 31%, 66%, 100% { opacity: .22; transform: scale(.82); }
+    46% { opacity: .92; transform: scale(1.07); }
+}
+
+@keyframes chunjie-flare {
+    0%, 33%, 67%, 100% { opacity: .46; transform: scale(.96); }
+    48% { opacity: .93; transform: scale(1.06); }
+}
+
+@keyframes chunjie-flutter {
+    from { transform: rotate(-6deg) translateY(0); }
+    to { transform: rotate(7deg) translateY(-3px); }
+}
+
+@keyframes chunjie-sway {
+    0%, 100% { transform: rotate(-2.2deg); }
+    15% { transform: rotate(1.6deg); }
+    33% { transform: rotate(-2.6deg); }
+    52% { transform: rotate(1deg); }
+    69% { transform: rotate(2.5deg); }
+    85% { transform: rotate(-.8deg); }
+}
+
+@keyframes chunjie-breathe {
+    0%, 100% { transform: scale(.9); opacity: .7; }
+    50% { transform: scale(1); opacity: 1; }
+}
+
+@media (max-width: 768px) {
+    .chunjie-lanterns { --decoration-line-width: 1.65; }
+    .chunjie-lanternpost { --decoration-line-width: 1.6; }
+    .chunjie-firecrackers { --decoration-line-width: 1.5; }
+
+    .decoration-chunjie .chunjie-plum {
+        width: 68%;
+        left: 11%;
+        top: -30%;
+    }
+}

@@ -1,0 +1,453 @@
+{{- if eq .position "header" -}}
+{{- $ropeY := 12 -}}
+{{- $ropeControlY := 80 -}}
+{{- $ropeSag := mul 2 (sub $ropeControlY $ropeY) -}}
+{{- $rope := printf "M0 %d" $ropeY -}}
+{{- range $swag := seq 0 7 -}}
+{{- $rope = printf "%sQ%d %d %d %d" $rope (add (mul $swag 400) 200) $ropeControlY (mul (add $swag 1) 400) $ropeY -}}
+{{- end -}}
+<div class="decoration-header birthday-garland" aria-hidden="true">
+    <svg class="decoration-live" viewBox="0 0 3200 150" focusable="false">
+        <defs>
+            <radialGradient id="birthday-head-mist"><stop offset="0" style="stop-color:var(--decoration-halo)" stop-opacity=".16"/><stop offset=".5" style="stop-color:var(--decoration-halo)" stop-opacity=".055"/><stop offset="1" style="stop-color:var(--decoration-halo)" stop-opacity="0"/></radialGradient>
+            {{- range $tone := slice "warm" "ember" "cool" }}
+            <radialGradient id="birthday-head-glow-{{ $tone }}">
+                <stop offset="0" style="stop-color:var(--decoration-{{ $tone }})" stop-opacity=".72"/>
+                <stop offset=".48" style="stop-color:var(--decoration-{{ $tone }})" stop-opacity=".24"/>
+                <stop offset="1" style="stop-color:var(--decoration-{{ $tone }})" stop-opacity="0"/>
+            </radialGradient>
+            {{- end }}
+            <g id="birthday-head-bulb">
+                <path class="birthday-bulb-cord" d="M0 0V4.6"/>
+                <path class="birthday-bulb-cap" d="M-3 4.6H3L2.2 9.4H-2.2Z"/>
+                <path class="birthday-bulb-ridge" d="M-2.7 6.6H2.7M-2.5 8H2.5"/>
+                <path class="birthday-glass-body" d="M-2.2 9.4C-4.8 11-6.6 13.8-6.6 17.6a6.6 6.6 0 0 0 13.2 0c0-3.8-1.8-6.6-4.4-8.2Z"/>
+                <path class="birthday-glass-rim" d="M-2.2 9.4C-4.8 11-6.6 13.8-6.6 17.6a6.6 6.6 0 0 0 13.2 0c0-3.8-1.8-6.6-4.4-8.2Z"/>
+                <ellipse class="birthday-glass-shine" cx="-2.5" cy="15.4" rx="1.3" ry="2" transform="rotate(22 -2.5 15.4)"/>
+            </g>
+            <g id="birthday-head-light">
+                <circle class="birthday-head-halo" cy="17.6" r="13.6"/>
+                <ellipse class="birthday-head-core" cy="17" rx="3.4" ry="4.2"/>
+                <path class="birthday-bulb-filament" d="M-1.9 16.6 0 13.9 1.9 16.6M0 13.9V12.4"/>
+            </g>
+            <g id="birthday-head-pennant">
+                <path class="birthday-head-tie" d="M0 0V5"/>
+                <path class="birthday-head-trim" d="M-10 5Q0 7 10 5L8 28 0 22-8 28Z"/>
+                <path class="birthday-head-fold" d="M-8 9Q0 11 8 9M-5 12L-4 20"/>
+            </g>
+            <g id="birthday-head-glint"><path d="M0-7Q1-1.2 0 0Q-1-1.2 0-7ZM0 7Q1 1.2 0 0Q-1 1.2 0 7ZM-7 0Q-1.2 1 0 0Q-1.2-1-7 0ZM7 0Q1.2 1 0 0Q1.2-1 7 0Z"/></g>
+        </defs>
+
+        <g class="birthday-head-wash" fill="url(#birthday-head-mist)">
+            {{- range $i := seq 0 40 -}}
+            {{- $t := div (float (mod $i 5)) 5 -}}
+            <ellipse cx="{{ mul $i 80 }}" cy="{{ printf "%.1f" (add $ropeY (mul $ropeSag $t (sub 1 $t))) }}" rx="94" ry="23"/>
+            {{- end -}}
+        </g>
+
+        {{- range $group := seq 0 3 -}}
+        <g class="birthday-twinkle birthday-twinkle--{{ $group }}">
+            {{- range $i := seq 0 79 -}}
+            {{- if eq (mod $i 4) $group -}}
+            {{- $x := mod (add (mul $i 263) (mul $i $i 17) 43) 3200 -}}
+            {{- $y := mod (add (mul $i 97) (mul $i $i 7) 11) 150 -}}
+            <circle class="decoration-star" cx="{{ $x }}" cy="{{ $y }}" r="{{ printf "%.1f" (div (float (add 4 (mod $i 7))) 10) }}" fill-opacity="{{ cond (eq (mod $i 3) 0) ".85" ".5" }}"/>
+            {{- end -}}
+            {{- end -}}
+        </g>
+        {{- end -}}
+
+        <path class="decoration-line decoration-tone--ember birthday-head-wire" d="{{ $rope }}"/>
+        <path class="decoration-signal decoration-signal--glow birthday-signal" d="{{ $rope }}" pathLength="1000"/>
+        <path class="decoration-signal birthday-signal" d="{{ $rope }}" pathLength="1000"/>
+
+        {{- range $i := seq 0 8 -}}
+        <g transform="translate({{ mul $i 400 }} 12)"><path class="decoration-star" d="M0-4Q.6-.8 0 0Q-.6-.8 0-4ZM0 4Q.6.8 0 0Q-.6.8 0 4ZM-4 0Q-.8 .6 0 0Q-.8-.6-4 0ZM4 0Q.8 .6 0 0Q.8-.6 4 0Z"/></g>
+        {{- end -}}
+
+        {{- $bulbSizes := slice .82 .95 1.08 -}}
+        {{- $bulbTones := slice "warm" "ember" "cool" -}}
+        {{- range $swag := seq 0 7 -}}
+        {{- range $slot, $local := slice 88 200 312 -}}
+        {{- $t := div (float $local) 400 -}}
+        {{- $y := printf "%.1f" (add $ropeY (mul $ropeSag $t (sub 1 $t))) -}}
+        {{- $seed := add (mul $swag 3) $slot -}}
+        {{- $tone := index $bulbTones $slot -}}
+        <g transform="translate({{ add (mul $swag 400) $local }} {{ $y }})">
+            <g class="birthday-sway birthday-sway--{{ $slot }}">
+                <g class="decoration-tone--{{ $tone }}" transform="scale({{ index $bulbSizes $slot }})" style="--birthday-head-glow:url(#birthday-head-glow-{{ $tone }});--birthday-head-phase:{{ $seed }}">
+                    <use href="#birthday-head-bulb"/>
+                    <use href="#birthday-head-light" class="birthday-head-shimmer"/>
+                </g>
+            </g>
+        </g>
+        {{- end -}}
+        {{- end -}}
+
+        {{- range $swag := seq 0 7 -}}
+        {{- $slot := mod $swag 2 -}}
+        {{- $local := add 144 (mul $slot 112) -}}
+        {{- $t := div (float $local) 400 -}}
+        {{- $tone := index $bulbTones (mod (add $swag $slot 1) 3) -}}
+        <g transform="translate({{ add (mul $swag 400) $local }} {{ printf "%.1f" (add $ropeY (mul $ropeSag $t (sub 1 $t))) }})">
+            <use href="#birthday-head-pennant" class="birthday-head-charm decoration-tone--{{ $tone }} birthday-sway birthday-sway--{{ add $slot 1 }}"/>
+        </g>
+        {{- end -}}
+
+        {{- $confetti := slice (slice 64 36 24 "ember") (slice 172 104 -26 "warm") (slice 318 58 38 "cool") -}}
+        {{- range $swag := seq 0 7 -}}
+        {{- range $i, $bit := $confetti -}}
+        {{- $seed := add (mul $swag 2) $i -}}
+        <g class="birthday-flutter birthday-flutter--{{ mod $seed 3 }}"><rect class="decoration-{{ index $bit 3 }}" x="-3" y="-1.2" width="6" height="2.4" rx=".6" transform="translate({{ add (mul $swag 400) (index $bit 0) }} {{ index $bit 1 }}) rotate({{ index $bit 2 }})"/></g>
+        {{- end -}}
+        {{- end -}}
+
+        {{- range $swag := seq 0 7 -}}
+        {{- range $slot, $local := slice 190 330 -}}
+        {{- $t := div (float $local) 400 -}}
+        {{- $y := printf "%.1f" (sub (add 12 (mul 136 $t (sub 1 $t))) 24) -}}
+        {{- $seed := add (mul $swag 3) $slot -}}
+        <g transform="translate({{ add (mul $swag 400) $local }} {{ $y }})"><g class="birthday-glint birthday-glint--{{ mod $seed 3 }}"><use href="#birthday-head-glint" class="decoration-{{ index (slice "warm" "star" "ember") (mod $seed 3) }}"/></g></g>
+        {{- end -}}
+        {{- end -}}
+    </svg>
+</div>
+{{- else if eq .position "avatar" -}}
+<svg class="decoration-avatar birthday-crown" viewBox="0 0 220 170" aria-hidden="true" focusable="false">
+    <defs>
+        <radialGradient id="birthday-crown-warm"><stop offset="0" style="stop-color:var(--decoration-warm-halo)" stop-opacity=".48"/><stop offset="1" style="stop-color:var(--decoration-warm-halo)" stop-opacity="0"/></radialGradient>
+        <linearGradient id="birthday-hat-paper">
+            <stop offset="0" style="stop-color:var(--decoration-ember)" stop-opacity=".33"/>
+            <stop offset=".42" style="stop-color:var(--decoration-ember)" stop-opacity=".48"/>
+            <stop offset="1" style="stop-color:var(--decoration-ember)" stop-opacity=".69"/>
+        </linearGradient>
+        <radialGradient id="birthday-hat-pomp" cx="35%" cy="30%" r="78%">
+            <stop offset="0" style="stop-color:var(--birthday-cream)"/>
+            <stop offset="1" style="stop-color:var(--birthday-pomp-shadow)"/>
+        </radialGradient>
+        <g id="birthday-crown-spark"><path d="M0-6Q.9-1 0 0Q-.9-1 0-6ZM0 6Q.9 1 0 0Q-.9 1 0 6ZM-6 0Q-1 .9 0 0Q-1-.9-6 0ZM6 0Q1 .9 0 0Q1-.9 6 0Z"/></g>
+        <clipPath id="birthday-hat-cone"><path d="M110 54 137 124Q110 135 83 124Z"/></clipPath>
+    </defs>
+    <g transform="translate(0 2)"><g transform="translate(110 108) scale(1.18) translate(-110 -108)">
+        <g transform="rotate(-7 110 116)">
+            <circle cx="110" cy="49" r="17" fill="url(#birthday-crown-warm)"/>
+            <g transform="translate(83 124)">
+                <path class="birthday-ribbon birthday-hat-tail" d="M0 0C-7 8-13 16-20 24L-16 26-19 30C-11 26-3 19 3 10Z"/>
+            </g>
+            <g transform="translate(137 124)">
+                <path class="birthday-ribbon birthday-hat-tail birthday-hat-tail--right" d="M0 0C7 8 13 16 20 24L16 26 19 30C11 26 3 19-3 10Z"/>
+            </g>
+            <g clip-path="url(#birthday-hat-cone)">
+                <path class="birthday-hat-paper" d="M110 54 137 124Q110 135 83 124Z"/>
+                <g class="decoration-tone--warm">
+                    <rect class="birthday-hat-stripe" x="36" y="74" width="148" height="8" transform="rotate(-18 110 100)"/>
+                    <rect class="birthday-hat-stripe" x="36" y="93" width="148" height="8" transform="rotate(-18 110 100)"/>
+                    <rect class="birthday-hat-stripe" x="36" y="112" width="148" height="8" transform="rotate(-18 110 100)"/>
+                </g>
+                <path class="birthday-hat-seam" d="M108 61L92 119"/>
+            </g>
+            <g class="decoration-tone--ember"><path class="birthday-glass-rim" d="M110 54 137 124Q110 135 83 124Z"/></g>
+            <path class="birthday-frosting" d="M83 122Q89.5 133 96 123.6Q102.5 134 109 124.4Q115.5 134 122 124.2Q128.5 133 135 122.6L137 124Q110 136 83 124Z"/>
+            <g class="decoration-tone--warm">
+                <circle class="decoration-star" cx="100" cy="98" r="1.4"/>
+                <circle class="decoration-star" cx="120" cy="109" r="1.1"/>
+                <circle class="decoration-star" cx="107" cy="77" r="1"/>
+            </g>
+            <g transform="translate(110 47)">
+                <circle class="birthday-pomp" cx="0" cy="-6" r="4.4"/>
+                <circle class="birthday-pomp" cx="-5.8" cy="-2" r="4.2"/>
+                <circle class="birthday-pomp" cx="-3.6" cy="4.8" r="4.2"/>
+                <circle class="birthday-pomp" cx="3.6" cy="4.8" r="4.2"/>
+                <circle class="birthday-pomp" cx="5.8" cy="-2" r="4.2"/>
+                <circle class="birthday-pomp" cx="1.2" cy="1" r="4.6"/>
+                <circle class="birthday-pomp" r="4.8"/>
+            </g>
+        </g>
+        <g class="decoration-tone--cool"><circle class="birthday-twinkle birthday-twinkle--2" cx="88" cy="132" r="2.3"/><circle class="birthday-twinkle birthday-twinkle--4" cx="132" cy="132" r="2.3"/></g>
+        <circle class="decoration-star birthday-twinkle birthday-twinkle--1" cx="110" cy="122" r="2"/>
+        <g class="birthday-glint birthday-glint--1"><use href="#birthday-crown-spark" class="decoration-warm" transform="translate(110 43) scale(1.5)"/></g>
+        <g class="birthday-glint birthday-glint--3"><use href="#birthday-crown-spark" class="decoration-star" transform="translate(82 104) scale(.8)"/></g>
+        <g class="birthday-glint birthday-glint--2"><use href="#birthday-crown-spark" class="decoration-ember" transform="translate(140 106) scale(.7)"/></g>
+        <g class="birthday-flutter birthday-flutter--1"><rect class="decoration-ember" x="-3" y="-1.2" width="6" height="2.4" rx=".6" transform="translate(74 86) rotate(-28)"/></g>
+        <g class="birthday-flutter birthday-flutter--2"><rect class="decoration-cool" x="-3" y="-1.2" width="6" height="2.4" rx=".6" transform="translate(148 78) rotate(24)"/></g>
+    </g></g>
+</svg>
+{{- else if eq .position "corners" -}}
+<div class="decoration-corners birthday-corners" aria-hidden="true">
+<div class="decoration-corner decoration-corner--left birthday-cake">
+    <svg class="decoration-live" viewBox="0 0 320 440" focusable="false">
+        <defs>
+            {{- range $tone := slice "cool" "warm" "ember" }}
+            <linearGradient id="birthday-cake-tier-{{ $tone }}" x2="1" y2=".32">
+                <stop offset="0" style="stop-color:var(--decoration-{{ $tone }})" stop-opacity=".32"/>
+                <stop offset=".3" style="stop-color:var(--decoration-{{ $tone }})" stop-opacity=".48"/>
+                <stop offset="1" style="stop-color:var(--decoration-{{ $tone }})" stop-opacity=".67"/>
+            </linearGradient>
+            {{- end }}
+            <linearGradient id="birthday-cake-cream" x2="0" y2="1">
+                <stop offset="0" style="stop-color:var(--birthday-cake-icing)"/>
+                <stop offset="1" style="stop-color:var(--birthday-cake-icing-edge)"/>
+            </linearGradient>
+            <linearGradient id="birthday-cake-flame" x2="0" y2="1">
+                <stop offset="0" style="stop-color:var(--birthday-flame-tip)"/>
+                <stop offset="1" style="stop-color:var(--birthday-flame-base)"/>
+            </linearGradient>
+            <radialGradient id="birthday-cake-warm">
+                <stop offset="0" style="stop-color:var(--decoration-warm-halo)" stop-opacity=".84"/>
+                <stop offset=".42" style="stop-color:var(--decoration-warm-halo)" stop-opacity=".26"/>
+                <stop offset="1" style="stop-color:var(--decoration-warm-halo)" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="birthday-cake-mist"><stop offset="0" style="stop-color:var(--decoration-halo)" stop-opacity=".26"/><stop offset=".55" style="stop-color:var(--decoration-halo)" stop-opacity=".08"/><stop offset="1" style="stop-color:var(--decoration-halo)" stop-opacity="0"/></radialGradient>
+            <g id="birthday-cake-glint"><path d="M0-7Q1-1.2 0 0Q-1-1.2 0-7ZM0 7Q1 1.2 0 0Q-1 1.2 0 7ZM-7 0Q-1.2 1 0 0Q-1.2-1-7 0ZM7 0Q1.2 1 0 0Q1.2-1 7 0Z"/></g>
+        </defs>
+
+        {{- $dust := slice (slice 30 120 .6) (slice 286 140 .6) (slice 52 300 .5) (slice 272 310 .5) (slice 108 52 .5) (slice 214 44 .6) (slice 20 220 .5) (slice 300 226 .5) (slice 122 396 .5) (slice 198 398 .5) -}}
+        <g class="decoration-star" fill-opacity=".4">
+            {{- range $dot := $dust -}}
+            <circle cx="{{ index $dot 0 }}" cy="{{ index $dot 1 }}" r="{{ index $dot 2 }}"/>
+            {{- end -}}
+        </g>
+
+        <ellipse cx="150" cy="250" rx="132" ry="98" fill="url(#birthday-cake-mist)"/>
+        <ellipse cx="150" cy="120" rx="86" ry="58" fill="url(#birthday-cake-mist)"/>
+
+        <path class="decoration-line" d="M16 418H304"/>
+        <ellipse class="decoration-line decoration-tone--cool" cx="150" cy="402" rx="104" ry="15"/>
+        <ellipse class="decoration-signal decoration-signal--glow birthday-signal" cx="150" cy="402" rx="104" ry="15" pathLength="1000"/>
+        <ellipse class="decoration-signal birthday-signal" cx="150" cy="402" rx="104" ry="15" pathLength="1000"/>
+
+        <line class="decoration-line" x1="150" y1="368" x2="150" y2="391"/>
+        <ellipse class="decoration-line decoration-line--fill" cx="150" cy="394" rx="32" ry="6"/>
+        <ellipse class="birthday-glass-rim decoration-tone--cool" cx="150" cy="368" rx="94" ry="9"/>
+        <ellipse class="decoration-line decoration-line--fill" cx="150" cy="368" rx="94" ry="9"/>
+        <path class="birthday-glass-light" d="M64 365Q110 372 150 371"/>
+        <path class="birthday-glass-light" d="M236 365Q190 372 150 371"/>
+
+        <rect class="decoration-line decoration-tone--cool birthday-cake-tier" x="66" y="286" width="168" height="76" rx="10"/>
+        <path class="birthday-frosting" d="M66 287Q73 299 80 288Q87 300 94 289Q101 299 108 288Q115 300 122 289Q129 299 136 288Q143 300 150 289Q157 299 164 288Q171 300 178 289Q185 299 192 288Q199 300 206 289Q213 299 220 288Q227 300 234 289L234 294Q150 306 66 294Z"/>
+        <g class="decoration-ember" fill-opacity=".8">
+            <circle cx="80" cy="303" r="3.2"/><circle cx="116" cy="305" r="3"/><circle cx="152" cy="303" r="3.2"/><circle cx="188" cy="305" r="3"/><circle cx="222" cy="303" r="3"/>
+        </g>
+        <g class="decoration-star" fill-opacity=".6">
+            <circle cx="78.8" cy="301.8" r="1.1"/><circle cx="114.8" cy="303.8" r="1"/><circle cx="150.8" cy="301.8" r="1.1"/><circle cx="186.8" cy="303.8" r="1"/><circle cx="220.8" cy="301.8" r="1"/>
+        </g>
+        <path class="birthday-glass-light" d="M84 312V352"/>
+
+        <rect class="decoration-line decoration-tone--warm birthday-cake-tier" x="84" y="226" width="132" height="64" rx="9"/>
+        <path class="birthday-frosting" d="M84 227Q90 238 96 228Q102 239 108 229Q114 238 120 228Q126 239 132 229Q138 238 144 228Q150 239 156 229Q162 238 168 228Q174 239 180 229Q186 238 192 228Q198 239 204 229Q210 238 216 228L216 233Q150 244 84 233Z"/>
+        <g class="decoration-ember" fill-opacity=".8">
+            <circle cx="96" cy="241" r="3"/><circle cx="128" cy="243" r="2.8"/><circle cx="160" cy="241" r="3"/><circle cx="192" cy="243" r="2.8"/>
+        </g>
+        <g class="decoration-star" fill-opacity=".6">
+            <circle cx="94.8" cy="239.8" r="1"/><circle cx="126.8" cy="241.8" r="1"/><circle cx="158.8" cy="239.8" r="1"/><circle cx="190.8" cy="241.8" r="1"/>
+        </g>
+        <path class="birthday-glass-light" d="M100 246V280"/>
+
+        <rect class="decoration-line decoration-tone--ember birthday-cake-tier" x="106" y="184" width="88" height="48" rx="8"/>
+        <path class="birthday-frosting" d="M106 185Q111.5 194 117 186Q122.5 195 128 186Q133.5 194 139 185Q144.5 195 150 186Q155.5 194 161 185Q166.5 195 172 186Q177.5 194 183 185Q188.5 195 194 186L194 190Q150 200 106 190Z"/>
+        <g class="decoration-ember" fill-opacity=".8">
+            <circle cx="115" cy="198" r="2.6"/><circle cx="141" cy="200" r="2.6"/><circle cx="167" cy="198" r="2.6"/>
+        </g>
+
+        {{- $beadTones := slice "star" "warm" "ember" "cool" -}}
+        {{- range $i := seq 0 10 -}}
+        <circle class="decoration-{{ index $beadTones (mod $i 4) }} birthday-twinkle birthday-twinkle--{{ mod $i 4 }}" cx="{{ printf "%.1f" (add 76.0 (mul $i 15.2)) }}" cy="332" r="1.6"/>
+        {{- end -}}
+        {{- range $i := seq 0 8 -}}
+        <circle class="decoration-{{ index $beadTones (mod $i 4) }} birthday-twinkle birthday-twinkle--{{ mod $i 4 }}" cx="{{ printf "%.1f" (add 92.0 (mul $i 14)) }}" cy="258" r="1.5"/>
+        {{- end -}}
+        {{- range $i := seq 0 5 -}}
+        <circle class="decoration-{{ index $beadTones (mod $i 4) }} birthday-twinkle birthday-twinkle--{{ mod $i 4 }}" cx="{{ printf "%.1f" (add 114.0 (mul $i 13.6)) }}" cy="212" r="1.4"/>
+        {{- end -}}
+
+        {{- $sprinkles := slice (slice 96 320 24 "ember") (slice 138 342 -18 "warm") (slice 196 330 40 "cool") (slice 110 276 -32 "cool") (slice 176 268 22 "ember") (slice 126 318 18 "warm") (slice 170 306 -24 "cool") -}}
+        {{- range $bit := $sprinkles -}}
+        <rect class="decoration-{{ index $bit 3 }}" x="-2.4" y="-1" width="4.8" height="2" rx="1" transform="translate({{ index $bit 0 }} {{ index $bit 1 }}) rotate({{ index $bit 2 }})"/>
+        {{- end -}}
+
+        {{- $candles := slice (slice 122 "ember" 0) (slice 136 "warm" 1) (slice 150 "cool" 2) (slice 164 "warm" 3) (slice 178 "ember" 4) -}}
+        {{- range $candle := $candles -}}
+        <g class="birthday-candle-set birthday-candle-set--{{ index $candle 2 }}" transform="translate({{ index $candle 0 }} 186)">
+            <circle class="birthday-candle-halo" cy="-46" r="11" fill="url(#birthday-cake-warm)"/>
+            <g class="decoration-tone--{{ index $candle 1 }}"><rect class="birthday-candle" x="-2.5" y="-36" width="5" height="36" rx="2"/><rect class="decoration-star" fill-opacity=".55" x="-2.5" y="-30" width="5" height="2.6" rx="1"/><rect class="decoration-star" fill-opacity=".55" x="-2.5" y="-22" width="5" height="2.6" rx="1"/></g>
+            <path class="birthday-candle-wick" d="M0-39V-35"/>
+            <g transform="translate(0 -39)">
+                <g class="birthday-flicker">
+                    <path class="birthday-flame" d="M0 0C-4.2-1.5-4.5-5.6-2.4-9.1C-1.3-11 .2-12.8.7-16C4.1-12.3 5-8 3.7-4.3C3-2.2 1.8-.7 0 0Z"/>
+                    <path class="birthday-flame-core" d="M0-1.2C-2-2.1-2.1-4.5-.9-6.7C-.3-7.8.3-8.6.6-10.1C2.2-7.9 2.4-5.2 1.6-3.4C1.2-2.4.7-1.6 0-1.2Z"/>
+                </g>
+            </g>
+        </g>
+        {{- end -}}
+
+        <g transform="translate(90 150)"><g class="birthday-glint birthday-glint--1"><use href="#birthday-cake-glint" class="decoration-warm"/></g></g>
+        <g transform="translate(236 128)"><g class="birthday-glint birthday-glint--2"><use href="#birthday-cake-glint" class="decoration-star"/></g></g>
+        <g transform="translate(214 252)"><g class="birthday-glint birthday-glint--3"><use href="#birthday-cake-glint" class="decoration-ember"/></g></g>
+
+        {{- $sparks := slice (slice 60 196 -26 "ember" 1) (slice 120 140 34 "cool" 2) (slice 206 168 -40 "warm" 1) (slice 268 214 18 "ember" 2) (slice 52 336 44 "warm" 1) (slice 262 352 -30 "cool" 2) -}}
+        {{- range $bit := $sparks -}}
+        <g class="birthday-flutter birthday-flutter--{{ index $bit 4 }}"><rect class="decoration-{{ index $bit 3 }}" x="-3" y="-1.2" width="6" height="2.4" rx=".6" transform="translate({{ index $bit 0 }} {{ index $bit 1 }}) rotate({{ index $bit 2 }})"/></g>
+        {{- end -}}
+
+        <g class="birthday-twinkle birthday-twinkle--1"><circle class="decoration-star" cx="46" cy="382" r="1.5"/><circle class="decoration-star" cx="258" cy="386" r="1.5"/></g>
+    </svg>
+</div>
+<div class="decoration-corner decoration-corner--right birthday-balloons">
+    <svg class="decoration-live" viewBox="0 0 320 300" focusable="false">
+        <defs>
+            <radialGradient id="birthday-balloon-mist"><stop offset="0" style="stop-color:var(--decoration-halo)" stop-opacity=".3"/><stop offset=".55" style="stop-color:var(--decoration-halo)" stop-opacity=".1"/><stop offset="1" style="stop-color:var(--decoration-halo)" stop-opacity="0"/></radialGradient>
+            {{- range $tone := slice "warm" "cool" "ember" }}
+            <radialGradient id="birthday-balloon-skin-{{ $tone }}" cx="35%" cy="33%" r="68%">
+                <stop offset="0" style="stop-color:var(--birthday-cream)" stop-opacity=".37"/>
+                <stop offset=".42" style="stop-color:var(--decoration-{{ $tone }})" stop-opacity=".30"/>
+                <stop offset="1" style="stop-color:var(--decoration-{{ $tone }})" stop-opacity=".50"/>
+            </radialGradient>
+            {{- end }}
+            {{- range $tone := slice "warm" "cool" }}
+            <linearGradient id="birthday-gift-paper-{{ $tone }}" x2=".8" y2="1">
+                <stop offset="0" style="stop-color:var(--decoration-{{ $tone }})" stop-opacity=".36"/>
+                <stop offset=".5" style="stop-color:var(--decoration-{{ $tone }})" stop-opacity=".20"/>
+                <stop offset="1" style="stop-color:var(--decoration-{{ $tone }})" stop-opacity=".46"/>
+            </linearGradient>
+            {{- end }}
+            <linearGradient id="birthday-gift-satin" x2=".85" y2=".6">
+                <stop offset="0" style="stop-color:var(--birthday-ribbon-edge)"/>
+                <stop offset=".38" style="stop-color:var(--birthday-cream)"/>
+                <stop offset=".63" style="stop-color:var(--birthday-cream)"/>
+                <stop offset="1" style="stop-color:var(--birthday-ribbon-edge)"/>
+            </linearGradient>
+            <g id="birthday-balloon-up">
+                <path class="birthday-balloon-skin" d="M0-4C-8-13-15-20-15-29-15-38-9-42-4-40-1.5-39 0-37 0-36 0-37 1.5-39 4-40 9-42 15-38 15-29 15-20 8-13 0-4Z"/>
+                <path class="birthday-balloon-reflection" d="M-11-29Q-11-35-7-36M4-10Q9-14 11-19"/>
+                <path class="birthday-balloon-knot" d="M-2.2-4H2.2L1-.6H-1Z"/>
+            </g>
+            <g id="birthday-balloon-glint"><path d="M0-7Q1-1.2 0 0Q-1-1.2 0-7ZM0 7Q1 1.2 0 0Q-1 1.2 0 7ZM-7 0Q-1.2 1 0 0Q-1.2-1-7 0ZM7 0Q1.2 1 0 0Q1.2-1 7 0Z"/></g>
+            <pattern id="birthday-gift-dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle class="birthday-gift-dot" cx="2.4" cy="2.4" r="1.1"/><circle class="birthday-gift-dot" cx="6.9" cy="6.9" r="1.1"/></pattern>
+            <pattern id="birthday-gift-stripes" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="birthday-gift-stripe" width="4.5" height="9"/></pattern>
+        </defs>
+
+        {{- $dust := slice (slice 26 58 .5) (slice 116 36 .6) (slice 190 74 .5) (slice 300 58 .6) (slice 22 152 .5) (slice 306 142 .6) (slice 138 118 .5) (slice 204 142 .5) -}}
+        <g class="decoration-star" fill-opacity=".4">
+            {{- range $dot := $dust -}}
+            <circle cx="{{ index $dot 0 }}" cy="{{ index $dot 1 }}" r="{{ index $dot 2 }}"/>
+            {{- end -}}
+        </g>
+
+        <ellipse cx="242" cy="190" rx="98" ry="84" fill="url(#birthday-balloon-mist)"/>
+
+        <path class="decoration-line" d="M16 264H304"/>
+
+        {{- $balloons := slice (slice 294 166 1.0 "warm" 0) (slice 260 148 1.08 "cool" 1) (slice 232 164 1.16 "ember" 2) (slice 284 198 1.28 "cool" 0) (slice 254 190 1.36 "warm" 1) (slice 300 212 1.42 "ember" 2) -}}
+        {{- range $b := $balloons -}}
+        {{- $tone := index $b 3 -}}
+        <g class="decoration-tone--{{ $tone }}" transform="translate({{ index $b 0 }} {{ index $b 1 }})" style="--birthday-balloon-fill:url(#birthday-balloon-skin-{{ $tone }})">
+            <g class="birthday-float birthday-float--{{ index $b 4 }}">
+                <g transform="scale({{ index $b 2 }})">
+                    <path class="birthday-balloon-string" d="M0-.85C1 6-3 12-8 18"/>
+                    <use href="#birthday-balloon-up"/>
+                </g>
+            </g>
+        </g>
+        {{- end -}}
+
+        <g class="birthday-gift birthday-gift--warm" transform="translate(142 264)">
+            <rect class="birthday-gift-paper" x="-44" y="-46" width="88" height="46" rx="2"/>
+            <rect x="-44" y="-46" width="88" height="46" rx="2" fill="url(#birthday-gift-dots)"/>
+            <path class="birthday-gift-seam" d="M-42-38H42"/>
+            <rect class="birthday-gift-paper" x="-47" y="-50" width="94" height="10" rx="2"/>
+            <rect x="-47" y="-50" width="94" height="10" rx="2" fill="url(#birthday-gift-dots)"/>
+            <path class="birthday-ribbon" d="M-7-50H7V0H-7Z"/>
+            <path class="birthday-ribbon" d="M-47-30H47V-21H-47Z"/>
+            <path class="birthday-ribbon-line" d="M0-50V0M-47-25.5H47"/>
+            <g class="birthday-gift-bow">
+                <path class="birthday-ribbon" d="M0-50C-8-62-22-60-20-50C-18.5-43-8-45 0-50Z"/>
+                <path class="birthday-ribbon" d="M0-50C8-62 22-60 20-50C18.5-43 8-45 0-50Z"/>
+                <path class="birthday-ribbon-line" d="M0-49C-4-42-3-37-7-32M0-49C4-42 3-37 7-32"/>
+                <circle class="birthday-ribbon" cx="0" cy="-50" r="4.2"/>
+                <circle class="decoration-star" fill-opacity=".6" cx="-1.3" cy="-51.2" r="1"/>
+            </g>
+            <g transform="translate(50 -20) rotate(16)">
+                <path class="decoration-line" d="M0 0C8 1.6 15 4 22 8"/>
+                <rect class="birthday-ribbon" x="20" y="3" width="17" height="11" rx="2"/>
+                <circle class="decoration-warm" cx="23.4" cy="6.4" r="1.2"/>
+            </g>
+            <path class="birthday-glass-light" d="M-34-38V-8"/>
+        </g>
+
+        <g class="birthday-gift birthday-gift--cool" transform="translate(190 216) rotate(5)">
+            <rect class="birthday-gift-paper" x="-29" y="-34" width="58" height="34" rx="2"/>
+            <rect x="-29" y="-34" width="58" height="34" rx="2" fill="url(#birthday-gift-stripes)"/>
+            <path class="birthday-gift-seam" d="M-27-28H27"/>
+            <rect class="birthday-gift-paper" x="-31.5" y="-38" width="63" height="8" rx="2"/>
+            <rect x="-31.5" y="-38" width="63" height="8" rx="2" fill="url(#birthday-gift-stripes)"/>
+            <path class="birthday-ribbon" d="M-5-38H5V0H-5Z"/>
+            <path class="birthday-ribbon" d="M-31.5-22H31.5V-15H-31.5Z"/>
+            <path class="birthday-ribbon-line" d="M0-38V0M-31.5-18.5H31.5"/>
+            <g class="birthday-gift-bow">
+                <path class="birthday-ribbon" d="M0-38C-6-47-16-46-15-38C-14-32-6-34 0-38Z"/>
+                <path class="birthday-ribbon" d="M0-38C6-47 16-46 15-38C14-32 6-34 0-38Z"/>
+                <circle class="birthday-ribbon" cx="0" cy="-38" r="3.2"/>
+            </g>
+        </g>
+
+        <g transform="translate(188 178)"><g class="birthday-dragon">
+            <path class="decoration-line decoration-tone--cool" d="M14 0C24 -4 30 -12 26 -20C23 -26 15 -26 12 -21"/>
+            <g class="decoration-tone--cool">
+                <path class="decoration-line decoration-line--fill" d="M4 -16C10 -26 20 -30 28 -26C24 -20 16 -14 8 -11Z"/>
+                <path class="decoration-line" d="M8 -14 12 -22M15 -17 18 -24"/>
+            </g>
+            <g class="decoration-tone--cool">
+                <path class="birthday-glass-body" d="M-14 0C-16 -12 -9 -24 0 -26C9 -24 16 -12 14 0Z"/>
+                <path class="birthday-glass-rim" d="M-14 0C-16 -12 -9 -24 0 -26C9 -24 16 -12 14 0Z"/>
+                <path class="birthday-glass-light" d="M-9 -6C-8 -13 -4 -18 0 -20"/>
+            </g>
+            <path class="decoration-line" d="M-8 0V2H-4M6 0V2H10"/>
+            <g class="decoration-tone--cool">
+                <circle class="birthday-glass-body" cx="-6" cy="-30" r="8.5"/>
+                <circle class="birthday-glass-rim" cx="-6" cy="-30" r="8.5"/>
+                <path class="birthday-glass-light" d="M-11 -34C-9 -36 -6 -36.6 -4 -36"/>
+            </g>
+            <path class="decoration-line" d="M-14.5 -30C-18 -30 -20 -28.4 -19.4 -26.6C-18.6 -24.8 -15.6 -24.8 -13.6 -26"/>
+            <circle class="decoration-star" cx="-8.6" cy="-32" r="1"/>
+            <path class="decoration-line" d="M-10.4 -35C-9.4 -36 -8 -36 -7 -35.4"/>
+            <path class="decoration-line decoration-tone--warm" d="M-10.4 -37C-12.4 -40 -15.4 -41.6 -18.4 -41M-2.6 -37.6C-1.4 -40 .4 -41.4 3 -42"/>
+            <circle class="decoration-warm" cx="-18.4" cy="-41" r="1"/>
+            <circle class="decoration-warm" cx="3" cy="-42" r="1"/>
+            <g transform="translate(-3 -38) rotate(8)">
+                <path class="decoration-line decoration-line--fill decoration-tone--warm" d="M-7 0 -1 -13 6 0Z"/>
+                <path class="decoration-line decoration-tone--warm" d="M-4.4 -4.5H3.4"/>
+                <circle class="decoration-warm" cx="-1" cy="-14.4" r="2"/>
+            </g>
+            <g class="birthday-glint birthday-glint--3"><use href="#birthday-balloon-glint" class="decoration-warm" transform="translate(12 -2) scale(.62)"/></g>
+        </g></g>
+
+        {{- $confetti := slice (slice 58 64 -24 "ember" 1) (slice 120 38 32 "warm" 2) (slice 196 70 -40 "cool" 1) (slice 292 54 18 "ember" 2) (slice 48 150 44 "cool" 1) (slice 304 150 -30 "warm" 2) (slice 176 112 12 "ember" 1) (slice 26 214 -18 "cool" 2) -}}
+        {{- range $bit := $confetti -}}
+        <g class="birthday-flutter birthday-flutter--{{ index $bit 4 }}"><rect class="decoration-{{ index $bit 3 }}" x="-3" y="-1.2" width="6" height="2.4" rx=".6" transform="translate({{ index $bit 0 }} {{ index $bit 1 }}) rotate({{ index $bit 2 }})"/></g>
+        {{- end -}}
+
+        <g transform="translate(140 44)"><g class="birthday-glint birthday-glint--1"><use href="#birthday-balloon-glint" class="decoration-warm"/></g></g>
+        <g transform="translate(306 120)"><g class="birthday-glint birthday-glint--3"><use href="#birthday-balloon-glint" class="decoration-star"/></g></g>
+        <g transform="translate(196 152)"><g class="birthday-glint birthday-glint--2"><use href="#birthday-balloon-glint" class="decoration-ember"/></g></g>
+
+        {{- $nodes := slice (slice 16 264 1.4) (slice 304 264 1.4) (slice 128 264 1.4) (slice 176 264 1.4) (slice 96 38 1.2) (slice 268 34 1.2) -}}
+        {{- range $group := seq 0 1 -}}
+        <g class="birthday-twinkle birthday-twinkle--{{ $group }}">
+            {{- range $i, $node := $nodes -}}
+            {{- if eq (mod $i 2) $group -}}
+            <circle class="decoration-star" cx="{{ index $node 0 }}" cy="{{ index $node 1 }}" r="{{ index $node 2 }}"/>
+            {{- end -}}
+            {{- end -}}
+        </g>
+        {{- end -}}
+    </svg>
+</div>
+</div>
+{{- else if eq .position "entrance" -}}
+<div class="hp-entrance" hidden>
+    <div class="hp-veil" aria-hidden="true"></div>
+    <div class="hp-stage">
+        {{- partial "decoration/entrance-birthday.html" . -}}
+    </div>
+</div>
+{{- end -}}

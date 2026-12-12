@@ -1,4 +1,8 @@
-{{- $asset := resources.Get . | js.Build | minify -}}
+{{- $asset := . -}}
+{{- if eq (printf "%T" .) "string" -}}
+  {{- $asset = resources.Get . -}}
+{{- end -}}
+{{- $asset = $asset | js.Build | minify -}}
 {{- if not site.Params.assets.disableFingerprinting -}}
   {{- $asset = $asset | fingerprint -}}
 {{- end -}}

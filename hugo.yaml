@@ -150,19 +150,26 @@ params:
   # Front-end interaction only; linked resources remain publicly accessible.
   orbitPassphrase: "biglonglong"
 
-  # scene: none | christmas | newyear
-  # auto: gate by visitor's local date; false always shows the scene
-  # scenes.<name>.start/end: optional MM-DD overrides, cross-year allowed
+  # mode: off (default) | auto (visitor's local date) | manual (set scene instead of rules)
   decoration:
-    scene: "none"
-    auto: true
-    scenes:
-      christmas:
-        start: "12-10"
+    mode: auto
+    # scene: birthday
+    # To switch back to auto, remove scene and uncomment the rules below.
+    # First match wins. MM-DD bounds are inclusive; start > end wraps into next year.
+    # calendar: solar (default) | lunar (regular months only)
+    rules:
+      - scene: birthday
+        calendar: lunar
+        start: "03-12"
+        end: "03-12"
+      - scene: christmas
+        calendar: solar
+        start: "12-15"
         end: "12-31"
-      newyear:
-        start: "01-01"
-        end: "01-20"
+      - scene: chunjie
+        calendar: lunar
+        start: "12-29"
+        end: "01-15"
   
   socialIcons:
     - name: email

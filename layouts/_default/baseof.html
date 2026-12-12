@@ -2,8 +2,7 @@
 {{- errorf "=> hugo v0.125.7 or greater is required for hugo-PaperMod to build " }}
 {{- end -}}
 
-{{- $scenes := partial "decoration/scene.html" . -}}
-{{- $auto := site.Params.decoration.auto | default false -}}
+{{- $decoration := partialCached "decoration/config.html" site site.Language.Lang -}}
 
 <!DOCTYPE html>
 <html lang="{{ site.LanguageCode | default site.Language.Lang }}" dir="{{ .Language.LanguageDirection | default "auto" }}">
@@ -19,19 +18,19 @@
 {{- if eq site.Params.defaultTheme `dark` -}}
 {{- print " dark" }}
 {{- end -}}
-{{- if not $auto -}}
-{{- range $scenes -}}
-{{- printf " decoration-%s" .name }}
+{{- if eq $decoration.mode "manual" -}}
+{{- printf " decoration-%s" $decoration.scene }}
 {{- end -}}
-{{- end -}}
-" id="top"{{ if $auto }} data-decoration-scenes="{{ jsonify $scenes }}"{{ end }}>
-    {{- partial "decoration/activate.html" . -}}
+" id="top"{{ if eq $decoration.mode "manual" }} data-decoration-manual="{{ $decoration.scene }}"{{ end }}>
     {{- partialCached "header.html" . .Page -}}
     <main class="main">
         {{- block "main" . }}{{ end }}
     </main>
     {{ partialCached "footer.html" . .Layout .Kind (.Param "hideFooter") (.Param "ShowCodeCopyButtons") -}}
     {{- partial "decoration.html" (dict "position" "corners") -}}
+    {{- if .IsHome -}}
+        {{- partial "decoration.html" (dict "position" "entrance") -}}
+    {{- end -}}
 </body>
 
 </html>

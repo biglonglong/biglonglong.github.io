@@ -1,0 +1,323 @@
+{{- if eq .position "header" -}}
+<div class="decoration-header chunjie-lanterns" aria-hidden="true">
+    <svg class="decoration-live" viewBox="0 0 3200 150" focusable="false">
+        <defs>
+            <radialGradient id="chunjie-head-warm"><stop offset="0" style="stop-color:var(--decoration-warm-halo)" stop-opacity=".9"/><stop offset="1" style="stop-color:var(--decoration-warm-halo)" stop-opacity="0"/></radialGradient>
+            <linearGradient id="chunjie-head-band" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--decoration-warm-halo)" stop-opacity=".22"/><stop offset="1" style="stop-color:var(--decoration-warm-halo)" stop-opacity="0"/></linearGradient>
+            <g id="chunjie-head-palace">
+                <ellipse cy="40" rx="30" ry="34" fill="url(#chunjie-head-warm)" opacity=".62"/>
+                <path class="decoration-line" d="M0 0V8"/>
+                <path class="decoration-line decoration-line--fill decoration-tone--warm" d="M-10 8H10L14 14H-14Z"/>
+                <path class="decoration-line decoration-line--fill decoration-tone--ember" d="M-14 14H14L11 56H-11Z"/>
+                <path class="decoration-line decoration-tone--warm" d="M-14 14H14M-11 56H11M0 14V56M-14 14L-11 56M14 14L11 56"/>
+                <path class="decoration-line decoration-tone--warm" d="M-11 56H11L8 62H-8Z"/>
+                <path class="decoration-line decoration-tone--warm" d="M0 62V66"/>
+                <path class="decoration-line" d="M0 66V82M-3.4 82V88M0 82V90M3.4 82V88"/>
+                <circle class="decoration-warm" cy="4" r="1.5"/>
+            </g>
+            <g id="chunjie-head-round">
+                <ellipse cy="34" rx="27" ry="29" fill="url(#chunjie-head-warm)" opacity=".58"/>
+                <path class="decoration-line" d="M0 0V10"/>
+                <path class="decoration-line decoration-line--fill decoration-tone--warm" d="M-9 10H9L13 15H-13Z"/>
+                <circle class="decoration-line decoration-line--fill decoration-tone--warm" cy="38" r="22"/>
+                <path class="decoration-line decoration-tone--ember" d="M-22 38C-15 25 15 25 22 38M-22 38C-15 51 15 51 22 38M-15 24C-8 16 8 16 15 24M-15 52C-8 60 8 60 15 52"/>
+                <path class="decoration-line decoration-tone--ember" d="M0 60V64"/>
+                <path class="decoration-line decoration-tone--ember" d="M0 64C-6 69-6 76 0 82M0 64C6 69 6 76 0 82"/>
+                <circle class="decoration-ember" cy="4" r="1.5"/>
+            </g>
+            <g id="chunjie-head-hex">
+                <ellipse cy="34" rx="23" ry="30" fill="url(#chunjie-head-warm)" opacity=".56"/>
+                <path class="decoration-line" d="M0 0V8"/>
+                <path class="decoration-line decoration-line--fill decoration-tone--warm" d="M-8 8H8L11 12H-11Z"/>
+                <path class="decoration-line decoration-line--fill decoration-tone--ember" d="M-11 12L-13 26L-8 54H8L13 26L11 12Z"/>
+                <path class="decoration-line decoration-tone--warm" d="M-11 12L-8 54M11 12L8 54M-13 26H13M0 12V54"/>
+                <path class="decoration-line decoration-tone--warm" d="M-8 54H8L5 60H-5Z"/>
+                <path class="decoration-line decoration-tone--warm" d="M0 60V78M-3.4 74V80M0 72V82M3.4 74V80"/>
+                <circle class="decoration-warm" cy="4" r="1.4"/>
+            </g>
+            <g id="chunjie-head-fud">
+                <path class="decoration-line" d="M0 0V14"/>
+                <path class="decoration-line decoration-line--fill decoration-tone--ember" d="M0 14L15 30L0 46L-15 30Z"/>
+                <path class="decoration-line decoration-tone--warm" d="M0 19L10 30L0 41L-10 30Z"/>
+            </g>
+            <g id="chunjie-head-bloom">
+                <g class="decoration-ember"><circle cy="-3" r="1.9"/><circle cx="3.6" cy="-1" r="1.9"/><circle cx="2.2" cy="3" r="1.9"/><circle cx="-2.2" cy="3" r="1.9"/><circle cx="-3.6" cy="-1" r="1.9"/></g>
+                <circle class="decoration-warm" r="1.1"/>
+            </g>
+            <g id="chunjie-head-glint"><path d="M0-7Q1-1.2 0 0Q-1-1.2 0-7ZM0 7Q1 1.2 0 0Q-1 1.2 0 7ZM-7 0Q-1.2 1 0 0Q-1.2-1-7 0ZM7 0Q1.2 1 0 0Q1.2-1 7 0Z"/></g>
+        </defs>
+
+        <rect x="0" y="0" width="3200" height="72" fill="url(#chunjie-head-band)"/>
+
+        <path d="M0 24C800 40 2400 40 3200 24" style="fill:none;stroke:var(--decoration-ember);stroke-width:6.4;stroke-opacity:.96"/>
+        <path class="decoration-line decoration-tone--warm" d="M0 30C800 46 2400 46 3200 30" stroke-width="2.2"/>
+        <path class="decoration-signal decoration-signal--glow" d="M0 24C800 40 2400 40 3200 24" pathLength="1000"/>
+        <path class="decoration-signal" d="M0 24C800 40 2400 40 3200 24" pathLength="1000"/>
+
+        {{- $lanterns := slice
+            (slice 190 30 1.3 0 "palace" "福")
+            (slice 660 22 1.4 1 "round" "春")
+            (slice 1130 32 1.18 2 "hex" "福")
+            (slice 1620 20 1.36 0 "palace" "喜")
+            (slice 2110 28 1.24 1 "round" "福")
+            (slice 2600 24 1.4 2 "hex" "春")
+            (slice 3070 30 1.18 0 "round" "福") -}}
+        {{- $marks := dict "palace" (slice 47 19) "round" (slice 46 19) "hex" (slice 43 16) -}}
+        {{- range $l := $lanterns -}}
+        {{- $x := index $l 0 -}}
+        {{- $drop := index $l 1 -}}
+        {{- $scale := index $l 2 -}}
+        {{- $sway := index $l 3 -}}
+        {{- $type := index $l 4 -}}
+        {{- $glyph := index $l 5 -}}
+        {{- $mark := index $marks $type -}}
+        <g transform="translate({{ $x }} 26)"><g class="chunjie-swing chunjie-swing--{{ $sway }}"><path class="decoration-line" d="M0 0V{{ $drop }}"/><g transform="translate(0 {{ $drop }}) scale({{ $scale }})"><use href="#chunjie-head-{{ $type }}"/><text class="chunjie-glyph{{ if eq $type "round" }} chunjie-glyph--ember{{ end }}" x="0" y="{{ index $mark 0 }}" text-anchor="middle" font-size="{{ index $mark 1 }}">{{ $glyph }}</text></g></g></g>
+        {{- end -}}
+
+        {{- $cards := slice
+            (slice 430 14 1.02 1 "福")
+            (slice 900 22 .92 2 "春")
+            (slice 1380 12 1.08 0 "福")
+            (slice 1870 18 .98 1 "喜")
+            (slice 2360 14 1.02 2 "春")
+            (slice 2840 20 .92 0 "福") -}}
+        {{- range $c := $cards -}}
+        {{- $x := index $c 0 -}}
+        {{- $drop := index $c 1 -}}
+        {{- $scale := index $c 2 -}}
+        {{- $sway := index $c 3 -}}
+        {{- $glyph := index $c 4 -}}
+        <g transform="translate({{ $x }} 28)"><g class="chunjie-swing chunjie-swing--{{ $sway }}"><path class="decoration-line" d="M0 0V{{ $drop }}"/><g transform="translate(0 {{ $drop }}) scale({{ $scale }})"><use href="#chunjie-head-fud"/><text class="chunjie-glyph" x="0" y="36" text-anchor="middle" font-size="14.5">{{ $glyph }}</text></g></g></g>
+        {{- end -}}
+
+        <g transform="translate(380 26)"><path class="decoration-line decoration-tone--warm" d="M0 0C-6 12-2 24 8 32M4 14C12 10 20 10 28 12"/><use href="#chunjie-head-bloom" transform="translate(8 32) scale(1.1)"/><use href="#chunjie-head-bloom" transform="translate(28 12) scale(.9)"/></g>
+        <g transform="translate(1460 29)"><path class="decoration-line decoration-tone--warm" d="M0 0C6 14 4 26-6 34M-2 16C-12 12-20 12-28 14"/><use href="#chunjie-head-bloom" transform="translate(-6 34) scale(1)"/><use href="#chunjie-head-bloom" transform="translate(-28 14) scale(.85)"/></g>
+        <g transform="translate(2460 27)"><path class="decoration-line decoration-tone--warm" d="M0 0C-4 12 2 22 14 30M6 14C14 10 22 10 30 14"/><use href="#chunjie-head-bloom" transform="translate(14 30) scale(1.05)"/><use href="#chunjie-head-bloom" transform="translate(30 14) scale(.9)"/></g>
+
+        <g transform="translate(600 62)"><g class="chunjie-glint chunjie-glint--1"><use href="#chunjie-head-glint" class="decoration-warm"/></g></g>
+        <g transform="translate(1820 58)"><g class="chunjie-glint chunjie-glint--2"><use href="#chunjie-head-glint" class="decoration-ember"/></g></g>
+        <g transform="translate(2900 64)"><g class="chunjie-glint chunjie-glint--3"><use href="#chunjie-head-glint" class="decoration-warm"/></g></g>
+    </svg>
+</div>
+{{- else if eq .position "avatar" -}}
+<svg class="decoration-avatar chunjie-plum" viewBox="0 0 220 170" aria-hidden="true" focusable="false">
+    <defs>
+        <radialGradient id="chunjie-plum-warm"><stop offset="0" style="stop-color:var(--decoration-warm-halo)" stop-opacity=".9"/><stop offset="1" style="stop-color:var(--decoration-warm-halo)" stop-opacity="0"/></radialGradient>
+        <path id="chunjie-plum-spark" d="M0-6 1.3-1.3 6 0 1.3 1.3 0 6-1.3 1.3-6 0-1.3-1.3Z"/>
+        <g id="chunjie-plum-blossom">
+            <g class="decoration-ember"><circle cy="-3.4" r="2.2"/><circle cx="4" cy="-1.1" r="2.2"/><circle cx="2.5" cy="3.4" r="2.2"/><circle cx="-2.5" cy="3.4" r="2.2"/><circle cx="-4" cy="-1.1" r="2.2"/></g>
+            <circle class="decoration-warm" r="1.3"/>
+        </g>
+    </defs>
+    <path class="decoration-line decoration-tone--warm" stroke-width="1.7" d="M10 136C38 128 58 112 70 88C80 68 96 52 116 46C134 41 152 44 166 54M70 88C64 72 66 56 74 42M92 58C86 44 88 30 96 20M116 46C112 34 116 22 124 14M150 46C154 36 162 30 172 28"/>
+    <use href="#chunjie-plum-blossom" transform="translate(74 42) scale(1.15)"/>
+    <use href="#chunjie-plum-blossom" transform="translate(96 20) scale(1)"/>
+    <use href="#chunjie-plum-blossom" transform="translate(124 14) scale(.95)"/>
+    <use href="#chunjie-plum-blossom" transform="translate(172 28) scale(1.1)"/>
+    <use href="#chunjie-plum-blossom" transform="translate(166 54) scale(.9)"/>
+    <use href="#chunjie-plum-blossom" transform="translate(58 108) scale(.85)"/>
+    <g transform="translate(166 54)">
+        <path class="decoration-line" d="M0 0V9"/>
+        <path class="decoration-line decoration-line--fill decoration-tone--ember" d="M0 9L8 18L0 27L-8 18Z"/>
+        <text class="chunjie-glyph" x="0" y="22" text-anchor="middle" font-size="10">福</text>
+    </g>
+    <g transform="translate(120 60)">
+        <circle r="18" fill="url(#chunjie-plum-warm)"/>
+        <use href="#chunjie-plum-spark" class="decoration-warm" transform="scale(1.5)"/>
+    </g>
+    <g class="chunjie-petal"><ellipse class="decoration-ember" cx="60" cy="96" rx="3" ry="1.6" transform="rotate(26 60 96)" fill-opacity=".8"/></g>
+    <g class="chunjie-petal chunjie-petal--1"><ellipse class="decoration-ember" cx="140" cy="72" rx="2.6" ry="1.4" transform="rotate(-20 140 72)" fill-opacity=".7"/></g>
+    <g class="chunjie-petal chunjie-petal--2"><ellipse class="decoration-ember" cx="98" cy="118" rx="2.4" ry="1.3" transform="rotate(46 98 118)" fill-opacity=".65"/></g>
+</svg>
+{{- else if eq .position "corners" -}}
+<div class="decoration-corners chunjie-corners" aria-hidden="true">
+<div class="decoration-corner decoration-corner--left chunjie-lanternpost">
+    <svg class="decoration-live" viewBox="0 0 320 440" focusable="false">
+        <defs>
+            <radialGradient id="chunjie-post-warm"><stop offset="0" style="stop-color:var(--decoration-warm-halo)" stop-opacity=".9"/><stop offset="1" style="stop-color:var(--decoration-warm-halo)" stop-opacity="0"/></radialGradient>
+            <radialGradient id="chunjie-post-mist"><stop offset="0" style="stop-color:var(--decoration-halo)" stop-opacity=".48"/><stop offset=".55" style="stop-color:var(--decoration-halo)" stop-opacity=".18"/><stop offset="1" style="stop-color:var(--decoration-halo)" stop-opacity="0"/></radialGradient>
+            <radialGradient id="chunjie-post-paper" cx="48%" cy="54%" r="65%">
+                <stop offset="0" style="stop-color:var(--chunjie-post-lit)"/>
+                <stop offset=".47" style="stop-color:var(--chunjie-post-mid)"/>
+                <stop offset="1" style="stop-color:var(--chunjie-post-edge)"/>
+            </radialGradient>
+            <g id="chunjie-post-glint"><path d="M0-7Q1-1.2 0 0Q-1-1.2 0-7ZM0 7Q1 1.2 0 0Q-1 1.2 0 7ZM-7 0Q-1.2 1 0 0Q-1.2-1-7 0ZM7 0Q1.2 1 0 0Q1.2-1 7 0Z"/></g>
+            <g id="chunjie-post-lantern">
+                <ellipse cy="62" rx="42" ry="46" fill="url(#chunjie-post-warm)" opacity=".23"/>
+                <path class="decoration-line" d="M0 0V16"/>
+                <path class="decoration-line decoration-line--fill decoration-tone--warm" d="M-14 16H14L19 24H-19Z"/>
+                <path class="chunjie-post-paper decoration-line decoration-tone--warm" d="M-19 24H19L13 106H-13Z"/>
+                <path class="chunjie-post-rib decoration-line decoration-tone--warm" d="M0 24V106"/>
+                <path class="decoration-line decoration-tone--warm" d="M-13 106H13L9 114H-9ZM0 114V122"/>
+            </g>
+            <g id="chunjie-post-fud">
+                <path class="decoration-line" d="M0 0V12"/>
+                <path class="decoration-line decoration-line--fill decoration-tone--ember" d="M0 12L20 32L0 52L-20 32Z"/>
+                <path class="decoration-line decoration-tone--warm" d="M0 18L14 32L0 46L-14 32Z"/>
+                <text class="chunjie-glyph" x="0" y="39" text-anchor="middle" font-size="17">福</text>
+            </g>
+            <g id="chunjie-post-bloom">
+                <g class="decoration-ember"><circle cy="-3.4" r="2.3"/><circle cx="4.2" cy="-1.1" r="2.3"/><circle cx="2.6" cy="3.5" r="2.3"/><circle cx="-2.6" cy="3.5" r="2.3"/><circle cx="-4.2" cy="-1.1" r="2.3"/></g>
+                <circle class="decoration-warm" r="1.3"/>
+            </g>
+        </defs>
+
+        <ellipse cx="190" cy="150" rx="96" ry="130" fill="url(#chunjie-post-mist)" opacity=".9"/>
+        <ellipse cx="120" cy="210" rx="60" ry="110" fill="url(#chunjie-post-mist)" opacity=".62"/>
+
+        <path d="M64 430V128C64 104 78 88 102 88H306" style="fill:none;stroke:var(--decoration-warm);stroke-width:7;stroke-linecap:round"/>
+        <path d="M64 430V128C64 104 78 88 102 88H306" style="fill:none;stroke:var(--decoration-ink);stroke-width:1.2;stroke-linecap:round;stroke-opacity:.35"/>
+        <path class="decoration-line decoration-tone--warm" d="M56 118H72M54 208H74M54 300H74M54 394H74"/>
+        <circle class="decoration-warm" cx="150" cy="88" r="2.4"/>
+        <circle class="decoration-warm" cx="238" cy="88" r="2.4"/>
+        <circle class="decoration-warm" cx="290" cy="88" r="2"/>
+
+        {{- range slice (dict "x" 238 "scale" 1.5 "period" "8.4s" "phase" "-1.8s") (dict "x" 150 "scale" 1.05 "period" "6.1s" "phase" "-3.4s") }}
+        <g transform="translate({{ .x }} 88)" style="--chunjie-post-period:{{ .period }};--chunjie-post-phase:{{ .phase }}">
+            <g class="chunjie-post-lamp">
+                <path class="decoration-line" d="M0 0V4"/>
+                <g transform="translate(0 4) scale({{ .scale }})">
+                    <use href="#chunjie-post-lantern"/>
+                    <g transform="translate(0 122)">
+                        <path class="chunjie-post-tassel decoration-line decoration-tone--warm" d="M0 0V2M-6 2H6M-4 2V14M0 2V18M4 2V14"/>
+                    </g>
+                </g>
+            </g>
+        </g>
+        {{- end }}
+        <g class="chunjie-swing chunjie-swing--3" style="transform-box:fill-box;transform-origin:50% 0"><g transform="translate(290 88) scale(1)"><use href="#chunjie-post-fud"/></g></g>
+
+        <path class="decoration-line decoration-tone--warm" stroke-width="2" d="M24 404C54 394 66 372 62 346C58 324 70 306 88 298M62 346C48 340 38 328 34 314M62 336C76 330 84 318 88 306"/>
+        <use href="#chunjie-post-bloom" transform="translate(62 346) scale(1.4)"/>
+        <use href="#chunjie-post-bloom" transform="translate(88 298) scale(1.24)"/>
+        <use href="#chunjie-post-bloom" transform="translate(34 314) scale(1)"/>
+        <use href="#chunjie-post-bloom" transform="translate(88 306) scale(.9)"/>
+        <g class="chunjie-petal"><ellipse class="decoration-ember" cx="48" cy="360" rx="3" ry="1.6" transform="rotate(24 48 360)" fill-opacity=".75"/></g>
+        <g class="chunjie-petal chunjie-petal--1"><ellipse class="decoration-ember" cx="98" cy="326" rx="2.6" ry="1.4" transform="rotate(-26 98 326)" fill-opacity=".65"/></g>
+
+        <g transform="translate(238 178)"><g class="chunjie-glint chunjie-glint--1"><use href="#chunjie-post-glint" class="decoration-warm"/></g></g>
+        <g transform="translate(274 168)"><g class="chunjie-glint chunjie-glint--2"><use href="#chunjie-post-glint" class="decoration-ember"/></g></g>
+        <g transform="translate(118 168)"><g class="chunjie-glint chunjie-glint--3"><use href="#chunjie-post-glint" class="decoration-warm"/></g></g>
+
+        <path class="decoration-line decoration-tone--warm" stroke-width="1.2" stroke-opacity=".72" d="M30 424H132M166 428H292"/>
+        <circle class="decoration-star chunjie-twinkle chunjie-twinkle--1" cx="24" cy="400" r="1.6"/>
+        <circle class="decoration-star chunjie-twinkle chunjie-twinkle--3" cx="296" cy="412" r="1.4"/>
+        <circle class="decoration-star chunjie-twinkle chunjie-twinkle--2" cx="286" cy="64" r="1.3"/>
+    </svg>
+</div>
+<div class="decoration-corner decoration-corner--right chunjie-firecrackers">
+    <svg class="decoration-live" viewBox="0 0 320 300" focusable="false">
+        <defs>
+            <linearGradient id="chunjie-cracker-paper">
+                <stop offset="0" style="stop-color:var(--chunjie-cracker-mid)"/>
+                <stop offset=".28" style="stop-color:var(--chunjie-cracker-lit)"/>
+                <stop offset="1" style="stop-color:var(--chunjie-cracker-edge)"/>
+            </linearGradient>
+            <radialGradient id="chunjie-crackers-mist"><stop offset="0" style="stop-color:var(--decoration-halo)" stop-opacity=".46"/><stop offset=".55" style="stop-color:var(--decoration-halo)" stop-opacity=".16"/><stop offset="1" style="stop-color:var(--decoration-halo)" stop-opacity="0"/></radialGradient>
+            <g id="chunjie-crackers-glint"><path d="M0-7Q1-1.2 0 0Q-1-1.2 0-7ZM0 7Q1 1.2 0 0Q-1 1.2 0 7ZM-7 0Q-1.2 1 0 0Q-1.2-1-7 0ZM7 0Q1.2 1 0 0Q1.2-1 7 0Z"/></g>
+            <radialGradient id="chunjie-firework-flash">
+                <stop offset="0" style="stop-color:var(--chunjie-firework-gold)" stop-opacity=".8"/>
+                <stop offset="1" style="stop-color:var(--chunjie-firework-gold)" stop-opacity="0"/>
+            </radialGradient>
+            <g id="chunjie-crackers-bloom">
+                <g class="decoration-ember"><circle cy="-3.4" r="2.3"/><circle cx="4.2" cy="-1.1" r="2.3"/><circle cx="2.6" cy="3.5" r="2.3"/><circle cx="-2.6" cy="3.5" r="2.3"/><circle cx="-4.2" cy="-1.1" r="2.3"/></g>
+                <circle class="decoration-warm" r="1.3"/>
+            </g>
+        </defs>
+
+        <ellipse cx="200" cy="180" rx="130" ry="100" fill="url(#chunjie-crackers-mist)"/>
+
+        <path class="decoration-line decoration-tone--warm" stroke-width="2" d="M306 18C266 30 244 50 236 78M236 78C224 70 210 68 198 72M252 46C262 42 272 42 282 46"/>
+        <use href="#chunjie-crackers-bloom" transform="translate(236 78) scale(1.2)"/>
+        <use href="#chunjie-crackers-bloom" transform="translate(198 72) scale(1)"/>
+        <use href="#chunjie-crackers-bloom" transform="translate(282 46) scale(.9)"/>
+
+        <g transform="rotate(-10 70 262)">
+            <rect class="decoration-ember" x="42" y="228" width="56" height="72" rx="5" fill-opacity=".8"/>
+            <path class="decoration-line decoration-tone--warm" d="M42 252H98"/>
+            <circle class="decoration-warm" cx="70" cy="262" r="9" fill-opacity=".88"/>
+            <text class="chunjie-glyph" x="70" y="270" text-anchor="middle" font-size="20">福</text>
+        </g>
+        <g transform="rotate(8 280 272)">
+            <rect class="decoration-ember" x="256" y="240" width="48" height="62" rx="5" fill-opacity=".74"/>
+            <path class="decoration-line decoration-tone--warm" d="M256 262H304"/>
+            <circle class="decoration-warm" cx="280" cy="272" r="7" fill-opacity=".85"/>
+        </g>
+
+        <g transform="translate(236 78)">
+            <g class="chunjie-cracker-string">
+                <path class="decoration-line" d="M0 0V26M0 62V86M0 122V146"/>
+                <g transform="rotate(-5 0 46)"><rect class="chunjie-cracker-paper" x="-14" y="26" width="28" height="36" rx="3" fill-opacity=".82"/><path class="decoration-line decoration-tone--warm" d="M-14 36H14M-14 52H14"/></g>
+                <g transform="rotate(4 0 106)"><rect class="chunjie-cracker-paper" x="-14" y="86" width="28" height="36" rx="3" fill-opacity=".85"/><path class="decoration-line decoration-tone--warm" d="M-14 96H14M-14 112H14"/></g>
+                <g transform="rotate(-3 0 166)"><rect class="chunjie-cracker-paper" x="-14" y="146" width="28" height="36" rx="3" fill-opacity=".9"/><path class="decoration-line decoration-tone--warm" d="M-14 156H14M-14 172H14"/></g>
+                <path class="decoration-line decoration-tone--warm chunjie-cracker-fuse" d="M0 182C8 194 18 200 30 204"/>
+            </g>
+        </g>
+
+        <g class="chunjie-firework" transform="translate(284 240)">
+            <path class="decoration-line decoration-tone--warm" d="M-14 3Q-8-6 0 0" stroke-width=".85" stroke-opacity=".42"/>
+            <circle class="chunjie-firework-ignition" r="2.2"/>
+            <path class="chunjie-firework-flight" style="--chunjie-firework-delay:.105s;--chunjie-flight-light:.32" d="M-26 0H-3" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+            <path class="chunjie-firework-flight" style="--chunjie-firework-delay:.055s;--chunjie-flight-light:.6" d="M-20 0H-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <g class="chunjie-firework-flight">
+                <path d="M-17 0H0" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+                <circle r="6.5" fill="url(#chunjie-firework-flash)"/>
+                <circle class="chunjie-firework-head" r="2.7"/>
+            </g>
+            <g transform="translate(-131 -155)">
+                <g class="chunjie-firework-flash">
+                    <circle r="26" fill="url(#chunjie-firework-flash)"/>
+                    <circle class="chunjie-firework-head" r="4.5"/>
+                </g>
+                {{- range $i := seq 0 25 }}
+                    {{- $angle := add (mul $i 0.24166) (mul (sub (mod (mul $i 7) 5) 2) .019) }}
+                    {{- $reach := add 44 (mod (mul $i 17) 34) }}
+                    {{- $x := mul $reach (math.Cos $angle) }}
+                    {{- $y := mul $reach (math.Sin $angle) }}
+                    {{- $fall := add 34 (mod (mul $i 11) 24) }}
+                    <g class="chunjie-firework-ember{{ if lt (mod $i 5) 2 }} chunjie-firework-ember--red{{ end }}" style="--chunjie-ember-path:path('M0 0 C{{ printf "%.1f" (mul $x .75) }} {{ printf "%.1f" (mul $y .75) }} {{ printf "%.1f" $x }} {{ printf "%.1f" (add $y 4) }} {{ printf "%.1f" (mul $x 1.12) }} {{ printf "%.1f" (add $y $fall) }}')">
+                        <path d="M-{{ add 3 (mod (mul $i 5) 6) }} 0H0" fill="none" stroke="currentColor" stroke-width=".85" stroke-opacity=".65" stroke-linecap="round"/>
+                        <circle r="{{ if eq (mod $i 3) 0 }}1.45{{ else }}1{{ end }}"/>
+                    </g>
+                {{- end }}
+            </g>
+        </g>
+
+        <g transform="translate(164 278)">
+            <path class="decoration-line decoration-line--fill decoration-tone--warm" stroke-width="1.1" d="M-26 0C-26-10-16-16-8-10L0-4 8-10C16-16 26-10 26 0Z"/>
+            <path class="decoration-line decoration-tone--warm" d="M-12-6C-8-11-3-12 0-9 3-12 8-11 12-6"/>
+        </g>
+
+        <path class="decoration-line decoration-tone--warm" stroke-width="1" stroke-opacity=".7" d="M282 210C292 198 292 186 284 176M296 224C308 212 310 196 302 184"/>
+        <g class="decoration-ember">
+            <rect x="112" y="196" width="5" height="9" rx="1" transform="rotate(28 114.5 200.5)" fill-opacity=".7"/>
+            <rect x="152" y="176" width="4" height="8" rx="1" transform="rotate(-34 154 180)" fill-opacity=".6"/>
+            <rect x="190" y="204" width="5" height="8" rx="1" transform="rotate(52 192.5 208)" fill-opacity=".6"/>
+        </g>
+        <g class="decoration-warm">
+            <rect x="132" y="212" width="4" height="7" rx="1" transform="rotate(-18 134 215.5)" fill-opacity=".7"/>
+            <rect x="206" y="170" width="4" height="7" rx="1" transform="rotate(36 208 173.5)" fill-opacity=".6"/>
+        </g>
+
+        <g class="chunjie-petal"><ellipse class="decoration-ember" cx="108" cy="148" rx="3" ry="1.6" transform="rotate(30 108 148)" fill-opacity=".7"/></g>
+        <g class="chunjie-petal chunjie-petal--1"><ellipse class="decoration-ember" cx="206" cy="128" rx="2.6" ry="1.4" transform="rotate(-28 206 128)" fill-opacity=".6"/></g>
+        <g class="chunjie-petal chunjie-petal--2"><ellipse class="decoration-ember" cx="84" cy="214" rx="2.4" ry="1.3" transform="rotate(48 84 214)" fill-opacity=".6"/></g>
+
+        <g class="chunjie-cracker-ambient">
+            <g transform="translate(150 96)"><g class="chunjie-glint chunjie-glint--2"><use href="#chunjie-crackers-glint" class="decoration-warm"/></g></g>
+            <g transform="translate(286 124)"><g class="chunjie-glint chunjie-glint--3"><use href="#chunjie-crackers-glint" class="decoration-ember"/></g></g>
+            <circle class="decoration-star chunjie-twinkle chunjie-twinkle--2" cx="24" cy="150" r="1.5"/>
+            <circle class="decoration-star chunjie-twinkle chunjie-twinkle--3" cx="310" cy="214" r="1.4"/>
+            <circle class="decoration-star chunjie-twinkle chunjie-twinkle--1" cx="120" cy="84" r="1.3"/>
+        </g>
+    </svg>
+</div>
+</div>
+{{- else if eq .position "entrance" -}}
+<div class="cj-entrance" hidden>
+    <div class="cj-veil" aria-hidden="true"></div>
+    <div class="cj-stage">
+        {{- partial "decoration/entrance-chunjie.html" . -}}
+    </div>
+</div>
+{{- end -}}
